@@ -1,0 +1,857 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Order Management - Forge Command</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#dee2ec",
+              "tertiary-container": "#00de76",
+              "on-secondary-container": "#8ed4eb",
+              "on-surface-variant": "#bbc9cf",
+              "surface-tint": "#47d6ff",
+              "on-secondary-fixed": "#001f27",
+              "secondary-fixed-dim": "#8bd1e8",
+              "outline-variant": "#3c494e",
+              "on-error": "#690005",
+              "inverse-primary": "#00677f",
+              "on-error-container": "#ffdad6",
+              "on-secondary": "#003642",
+              "on-tertiary-fixed": "#00210c",
+              "on-tertiary": "#003919",
+              "on-primary-container": "#00566a",
+              "error-container": "#93000a",
+              primary: "#a5e7ff",
+              "surface-dim": "#0f141b",
+              background: "#0f141b",
+              "primary-fixed": "#b6ebff",
+              "on-primary": "#003543",
+              "tertiary-fixed": "#60ff99",
+              "on-tertiary-container": "#005c2d",
+              "surface-variant": "#30353d",
+              "secondary-fixed": "#b2ebff",
+              "surface-container-highest": "#30353d",
+              error: "#ffb4ab",
+              "on-background": "#dee2ec",
+              "tertiary-fixed-dim": "#00e479",
+              "surface-container-lowest": "#090f15",
+              "on-secondary-fixed-variant": "#004e5f",
+              "primary-container": "#00d2ff",
+              tertiary: "#00fe87",
+              "on-surface": "#dee2ec",
+              "surface-container": "#1b2027",
+              "on-primary-fixed": "#001f28",
+              "surface-container-low": "#171c23",
+              "inverse-on-surface": "#2c3138",
+              "secondary-container": "#005d71",
+              "primary-fixed-dim": "#47d6ff",
+              surface: "#0f141b",
+              "on-primary-fixed-variant": "#004e60",
+              "on-tertiary-fixed-variant": "#005228",
+              "surface-container-high": "#252a32",
+              "surface-bright": "#343941",
+              outline: "#859399",
+              secondary: "#8bd1e8",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              gutter: "24px",
+              unit: "4px",
+              "container-max": "1440px",
+              "stack-xs": "8px",
+              "margin-desktop": "48px",
+              "margin-mobile": "16px",
+              "stack-md": "24px",
+              "stack-xl": "64px",
+            },
+            fontFamily: {
+              "body-lg": ["Inter"],
+              "display-lg-mobile": ["Space Grotesk"],
+              "headline-md": ["Space Grotesk"],
+              "body-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "data-mono": ["JetBrains Mono"],
+              "display-lg": ["Space Grotesk"],
+              "label-caps": ["Space Grotesk"],
+            },
+            fontSize: {
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "display-lg-mobile": [
+                "28px",
+                { lineHeight: "36px", fontWeight: "700" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "data-mono": [
+                "13px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .glow-hover:hover {
+        box-shadow: 0 0 15px rgba(165, 231, 255, 0.2);
+      }
+      /* Custom scrollbar for data dense tables */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f141b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3c494e;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #859399;
+      }
+
+      /* Mobile sidebar */
+      #sidebar {
+        transition: transform 0.3s ease;
+      }
+      #sidebar-backdrop {
+        transition: opacity 0.3s ease;
+      }
+      body.menu-open {
+        overflow: hidden;
+      }
+      @media (min-width: 768px) {
+        body.menu-open {
+          overflow: auto;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-background font-body-sm min-h-screen flex selection:bg-primary/30"
+  >
+    <!-- Mobile sidebar backdrop -->
+    <div
+      id="sidebar-backdrop"
+      class="fixed inset-0 bg-black/60 z-30 hidden md:hidden"
+      onclick="toggleSidebar(false)"
+    ></div>
+
+    <!-- SideNavBar (Shared Component) -->
+    <aside
+      id="sidebar"
+      class="h-screen w-64 max-w-[80vw] fixed left-0 top-0 z-40 bg-surface-container-low border-r border-outline-variant flex flex-col py-stack-md shrink-on-click -translate-x-full md:translate-x-0"
+    >
+      <!-- Header Profile -->
+      <div
+        class="px-gutter mb-stack-md flex items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <div
+            class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden bg-surface-container-high shrink-0"
+          >
+            <img
+              alt="Admin Profile"
+              class="w-full h-full object-cover"
+              data-alt="A highly detailed close-up portrait of a futuristic cyberpunk system administrator avatar. The character wears sleek, dark matte tactical gear with subtle neon blue circuitry patterns. Lighting is dramatic, with a strong rim light in cyan against a pure obsidian black background, conveying a sense of high-tech precision and elite authority."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM5ReZo4d7mcfl55Pm-9gDP351PmZg7oevJmef8-WXXyJL5SjMu7glC61l0iE0LfQFYK6v2wzVNYTCSn5GdwIT4Xl_KaAdz8Vtg9bArP114e3gZnZPxcrOptsvu4mJyRPBBFJOcGrs7SJcTdGwMzV7RxWaPEJ1zOMhWOdrUzfs__644nVS20AnbJmLBib0_yE6r33s29BG2WWb1pKUFmLu5OXNMaq5NjjeQHjgK3Gwk71N8pYpAPbdFw"
+            />
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-headline-md text-headline-md text-primary truncate">
+              Forge Command
+            </h2>
+            <p
+              class="font-data-mono text-data-mono text-on-surface-variant truncate"
+            >
+              System Admin
+            </p>
+          </div>
+        </div>
+        <!-- Close button, mobile only -->
+        <button
+          class="md:hidden text-on-surface-variant hover:text-primary p-1 shrink-0"
+          onclick="toggleSidebar(false)"
+          aria-label="Close menu"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <!-- CTA -->
+      <div class="px-gutter mb-stack-md">
+        <button
+          class="w-full bg-primary text-on-primary py-2 px-4 rounded font-data-mono text-data-mono flex items-center justify-center gap-2 hover:bg-primary-container transition-all relative overflow-hidden group"
+        >
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full duration-500 ease-in-out"
+          ></div>
+          <span class="material-symbols-outlined text-sm">rocket_launch</span>
+          Deploy Update
+        </button>
+      </div>
+      <!-- Navigation Links -->
+      <nav class="flex-1 flex flex-col gap-1 px-4 overflow-y-auto">
+        <!-- Inactive -->
+        <a
+          class="flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all font-data-mono text-data-mono group"
+          href="/admin/index.html"
+        >
+          <span
+            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors"
+            >dashboard</span
+          >
+          Dashboard
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all font-data-mono text-data-mono group"
+          href="/admin/inventory.html"
+        >
+          <span
+            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors"
+            >inventory_2</span
+          >
+          Inventory
+        </a>
+        <!-- Active (Semantic Match for "Order Management") -->
+        <a
+          class="flex items-center gap-3 px-4 py-2.5 rounded bg-secondary-container text-on-secondary-container border-l-4 border-primary font-data-mono text-data-mono shadow-[0_0_15px_rgba(165,231,255,0.1)]"
+          href="/admin/order.html"
+        >
+          <span
+            class="material-symbols-outlined"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >receipt_long</span
+          >
+          Orders
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all font-data-mono text-data-mono group"
+          href="./customer.html"
+        >
+          <span
+            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors"
+            >group</span
+          >
+          Customers
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all font-data-mono text-data-mono group"
+          href="./analystic.html"
+        >
+          <span
+            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors"
+            >leaderboard</span
+          >
+          Analytics
+        </a>
+        <a
+          class="flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-surface-variant hover:text-primary transition-all font-data-mono text-data-mono group"
+          href="./setting.html"
+        >
+          <span
+            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors"
+            >settings</span
+          >
+          Settings
+        </a>
+      </nav>
+      <!-- Footer -->
+      <div class="px-4 mt-auto pt-4 border-t border-outline-variant/50">
+        <a
+          class="flex items-center gap-3 px-4 py-2.5 rounded text-on-surface-variant hover:bg-error/10 hover:text-error transition-all font-data-mono text-data-mono group"
+          href="#"
+        >
+          <span
+            class="material-symbols-outlined text-on-surface-variant group-hover:text-error transition-colors"
+            >logout</span
+          >
+          Logout
+        </a>
+      </div>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main
+      class="flex-1 ml-0 md:ml-64 p-4 sm:p-6 md:p-gutter max-w-container-max mx-auto w-full flex flex-col gap-stack-md relative z-10"
+    >
+      <!-- Ambient Background Glow -->
+      <div
+        class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] -z-10 pointer-events-none"
+      ></div>
+      <!-- Page Header -->
+      <header
+        class="flex flex-col md:flex-row md:justify-between md:items-end gap-4 pb-4 border-b border-outline-variant/30"
+      >
+        <div class="flex items-start gap-3">
+          <!-- Hamburger, mobile/tablet only -->
+          <button
+            class="md:hidden text-on-surface-variant hover:text-primary p-2 -ml-2 rounded hover:bg-surface-variant transition-colors shrink-0"
+            onclick="toggleSidebar(true)"
+            aria-label="Open menu"
+          >
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div>
+            <h1
+              class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tighter mb-1"
+            >
+              Active Orders
+            </h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Manage fulfillment and track transaction statuses across the
+              global network.
+            </p>
+          </div>
+        </div>
+        <div class="text-left md:text-right shrink-0">
+          <p
+            class="font-data-mono text-data-mono text-primary flex items-center gap-2 md:justify-end"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_rgba(0,254,135,0.6)]"
+            ></span>
+            System Online
+          </p>
+          <p
+            class="font-data-mono text-data-mono text-on-surface-variant text-xs mt-1"
+          >
+            Last sync: 2 sec ago
+          </p>
+        </div>
+      </header>
+      <!-- Command Toolbar -->
+      <section
+        class="bg-surface-container/60 backdrop-blur-xl border border-outline-variant/50 rounded-lg p-3 flex flex-col md:flex-row flex-wrap gap-4 items-stretch md:items-center justify-between sticky top-2 md:top-4 z-20 shadow-[0_4px_24px_rgba(0,0,0,0.4)]"
+      >
+        <!-- Search -->
+        <div class="relative w-full md:w-96 group">
+          <span
+            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors"
+            >search</span
+          >
+          <input
+            class="w-full bg-surface-dim border border-outline-variant rounded py-2 pl-10 pr-4 text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-data-mono text-data-mono transition-all"
+            placeholder="Search Order ID or KHQR Ref..."
+            type="text"
+          />
+          <div
+            class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-variant border border-outline-variant text-[10px] text-on-surface-variant font-data-mono hidden sm:block"
+          >
+            Ctrl+K
+          </div>
+        </div>
+        <!-- Filters & Actions -->
+        <div
+          class="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-1 md:pb-0"
+        >
+          <button
+            class="px-3 py-1.5 rounded border border-outline-variant bg-surface-dim text-on-surface-variant hover:text-primary hover:border-primary/50 transition-all font-data-mono text-data-mono flex items-center gap-2 shrink-0"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >filter_list</span
+            >
+            Filter
+          </button>
+          <button
+            class="px-3 py-1.5 rounded border border-outline-variant bg-surface-dim text-on-surface-variant hover:text-primary hover:border-primary/50 transition-all font-data-mono text-data-mono flex items-center gap-2 shrink-0"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >calendar_today</span
+            >
+            Today
+          </button>
+          <div class="w-px h-6 bg-outline-variant/50 mx-1 shrink-0"></div>
+          <button
+            class="px-4 py-1.5 rounded bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 hover:border-primary transition-all font-data-mono text-data-mono flex items-center gap-2 glow-hover shrink-0"
+          >
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            Export CSV
+          </button>
+        </div>
+      </section>
+      <!-- Data Grid -->
+      <section
+        class="flex-1 bg-surface-container border border-outline-variant/40 rounded-xl overflow-hidden flex flex-col shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
+      >
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[1000px]">
+            <!-- Table Header -->
+            <thead
+              class="bg-surface-container-high/80 border-b border-outline-variant/60"
+            >
+              <tr>
+                <th
+                  class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-12 text-center"
+                >
+                  <input
+                    class="rounded border-outline-variant bg-surface-dim text-primary focus:ring-primary focus:ring-offset-surface"
+                    type="checkbox"
+                  />
+                </th>
+                <th
+                  class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider"
+                >
+                  Order ID / Ref
+                </th>
+                <th
+                  class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider"
+                >
+                  Customer
+                </th>
+                <th
+                  class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider"
+                >
+                  Date &amp; Time
+                </th>
+                <th
+                  class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider text-right"
+                >
+                  Total
+                </th>
+                <th
+                  class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider"
+                >
+                  Payment Status
+                </th>
+                <th
+                  class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider"
+                >
+                  Fulfillment
+                </th>
+                <th
+                  class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider text-right"
+                >
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <!-- Table Body -->
+            <tbody class="divide-y divide-outline-variant/30 font-body-sm">
+              <!-- Row 1: Ideal State -->
+              <tr
+                class="hover:bg-surface-variant/30 transition-colors group relative"
+              >
+                <td class="py-3 px-4 text-center">
+                  <input
+                    class="rounded border-outline-variant bg-surface-dim text-primary focus:ring-primary focus:ring-offset-surface"
+                    type="checkbox"
+                  />
+                  <div
+                    class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <span
+                      class="font-data-mono text-data-mono text-on-surface font-semibold"
+                      >ORD-9928-XA</span
+                    >
+                    <span
+                      class="font-data-mono text-[11px] text-on-surface-variant/70"
+                      >Ref: KHQR-77A9B</span
+                    >
+                  </div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="w-6 h-6 rounded-full bg-surface-bright flex items-center justify-center font-data-mono text-[10px] text-on-surface"
+                    >
+                      EL
+                    </div>
+                    <span class="text-on-surface">Elena Rostova</span>
+                  </div>
+                </td>
+                <td
+                  class="py-3 px-4 font-data-mono text-data-mono text-on-surface-variant"
+                >
+                  Oct 24, 14:22
+                </td>
+                <td
+                  class="py-3 px-4 font-data-mono text-data-mono text-on-surface text-right font-semibold"
+                >
+                  $3,499.00
+                </td>
+                <td class="py-3 px-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-tertiary/10 border border-tertiary/30 text-tertiary font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    <span
+                      class="w-1.5 h-1.5 rounded-full bg-tertiary shadow-[0_0_5px_currentColor]"
+                    ></span>
+                    Verified
+                  </span>
+                </td>
+                <td class="py-3 px-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-bright border border-outline-variant text-on-surface-variant font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    Processing
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <button
+                    class="px-3 py-1 rounded border border-primary/50 text-primary hover:bg-primary/10 hover:border-primary transition-all font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    Assign Delivery
+                  </button>
+                </td>
+              </tr>
+              <!-- Row 2: Action Needed -->
+              <tr
+                class="hover:bg-surface-variant/30 transition-colors group relative bg-error/5"
+              >
+                <td class="py-3 px-4 text-center">
+                  <input
+                    class="rounded border-outline-variant bg-surface-dim text-primary focus:ring-primary focus:ring-offset-surface"
+                    type="checkbox"
+                  />
+                  <div
+                    class="absolute left-0 top-0 bottom-0 w-0.5 bg-error opacity-100 transition-opacity"
+                  ></div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <span
+                      class="font-data-mono text-data-mono text-on-surface font-semibold"
+                      >ORD-9927-XB</span
+                    >
+                    <span
+                      class="font-data-mono text-[11px] text-on-surface-variant/70"
+                      >Ref: KHQR-PEND9</span
+                    >
+                  </div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="w-6 h-6 rounded-full bg-surface-bright flex items-center justify-center font-data-mono text-[10px] text-on-surface"
+                    >
+                      JD
+                    </div>
+                    <span class="text-on-surface">Jace Denton</span>
+                  </div>
+                </td>
+                <td
+                  class="py-3 px-4 font-data-mono text-data-mono text-on-surface-variant"
+                >
+                  Oct 24, 13:45
+                </td>
+                <td
+                  class="py-3 px-4 font-data-mono text-data-mono text-on-surface text-right font-semibold"
+                >
+                  $899.99
+                </td>
+                <td class="py-3 px-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-error/10 border border-error/30 text-error font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    <span
+                      class="w-1.5 h-1.5 rounded-full bg-error animate-pulse shadow-[0_0_5px_currentColor]"
+                    ></span>
+                    Pending KHQR
+                  </span>
+                </td>
+                <td class="py-3 px-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-dim border border-outline-variant/30 text-on-surface-variant/50 font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    Awaiting Pymt
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button
+                      class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors"
+                      title="Check Sync"
+                    >
+                      <span class="material-symbols-outlined text-[18px]"
+                        >sync</span
+                      >
+                    </button>
+                    <button
+                      class="px-3 py-1 rounded border border-outline-variant text-on-surface-variant hover:bg-surface-bright hover:text-on-surface transition-all font-data-mono text-[11px] uppercase tracking-wider"
+                    >
+                      View Details
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Row 3: Shipped State -->
+              <tr
+                class="hover:bg-surface-variant/30 transition-colors group relative opacity-80"
+              >
+                <td class="py-3 px-4 text-center">
+                  <input
+                    class="rounded border-outline-variant bg-surface-dim text-primary focus:ring-primary focus:ring-offset-surface"
+                    type="checkbox"
+                  />
+                  <div
+                    class="absolute left-0 top-0 bottom-0 w-0.5 bg-outline opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <span
+                      class="font-data-mono text-data-mono text-on-surface font-semibold"
+                      >ORD-9926-XC</span
+                    >
+                    <span
+                      class="font-data-mono text-[11px] text-on-surface-variant/70"
+                      >Ref: STR-8812</span
+                    >
+                  </div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="w-6 h-6 rounded-full bg-surface-bright flex items-center justify-center font-data-mono text-[10px] text-on-surface"
+                    >
+                      MC
+                    </div>
+                    <span class="text-on-surface">Marcus Chen</span>
+                  </div>
+                </td>
+                <td
+                  class="py-3 px-4 font-data-mono text-data-mono text-on-surface-variant"
+                >
+                  Oct 23, 09:15
+                </td>
+                <td
+                  class="py-3 px-4 font-data-mono text-data-mono text-on-surface text-right font-semibold"
+                >
+                  $1,250.00
+                </td>
+                <td class="py-3 px-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-tertiary/10 border border-tertiary/30 text-tertiary font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Verified
+                  </span>
+                </td>
+                <td class="py-3 px-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-primary/10 border border-primary/30 text-primary font-data-mono text-[11px] uppercase tracking-wider shadow-[0_0_10px_rgba(165,231,255,0.1)]"
+                  >
+                    <span class="material-symbols-outlined text-[14px]"
+                      >local_shipping</span
+                    >
+                    Shipped
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <button
+                    class="px-3 py-1 rounded border border-outline-variant text-on-surface-variant hover:bg-surface-bright hover:text-on-surface transition-all font-data-mono text-[11px] uppercase tracking-wider flex items-center gap-1 ml-auto"
+                  >
+                    Track
+                    <span class="material-symbols-outlined text-[14px]"
+                      >arrow_outward</span
+                    >
+                  </button>
+                </td>
+              </tr>
+              <!-- Row 4: Processing State -->
+              <tr
+                class="hover:bg-surface-variant/30 transition-colors group relative"
+              >
+                <td class="py-3 px-4 text-center">
+                  <input
+                    class="rounded border-outline-variant bg-surface-dim text-primary focus:ring-primary focus:ring-offset-surface"
+                    type="checkbox"
+                  />
+                  <div
+                    class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-col gap-0.5">
+                    <span
+                      class="font-data-mono text-data-mono text-on-surface font-semibold"
+                      >ORD-9925-XD</span
+                    >
+                    <span
+                      class="font-data-mono text-[11px] text-on-surface-variant/70"
+                      >Ref: KHQR-22L1</span
+                    >
+                  </div>
+                </td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="w-6 h-6 rounded-full bg-surface-bright flex items-center justify-center font-data-mono text-[10px] text-on-surface"
+                    >
+                      SV
+                    </div>
+                    <span class="text-on-surface">Sarah Vance</span>
+                  </div>
+                </td>
+                <td
+                  class="py-3 px-4 font-data-mono text-data-mono text-on-surface-variant"
+                >
+                  Oct 23, 08:30
+                </td>
+                <td
+                  class="py-3 px-4 font-data-mono text-data-mono text-on-surface text-right font-semibold"
+                >
+                  $5,120.00
+                </td>
+                <td class="py-3 px-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-tertiary/10 border border-tertiary/30 text-tertiary font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Verified
+                  </span>
+                </td>
+                <td class="py-3 px-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-bright border border-outline-variant text-on-surface-variant font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    Processing
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <button
+                    class="px-3 py-1 rounded bg-surface-dim border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all font-data-mono text-[11px] uppercase tracking-wider"
+                  >
+                    Update Status
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Pagination / Footer -->
+        <div
+          class="p-3 border-t border-outline-variant/50 bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mt-auto"
+        >
+          <span class="font-data-mono text-data-mono text-on-surface-variant"
+            >Showing 1-4 of 1,284 orders</span
+          >
+          <div class="flex items-center gap-2 overflow-x-auto max-w-full">
+            <button
+              class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors disabled:opacity-30 shrink-0"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >chevron_left</span
+              >
+            </button>
+            <div
+              class="flex items-center gap-1 font-data-mono text-data-mono shrink-0"
+            >
+              <button
+                class="w-6 h-6 rounded bg-primary/20 text-primary flex items-center justify-center"
+              >
+                1
+              </button>
+              <button
+                class="w-6 h-6 rounded text-on-surface-variant hover:bg-surface-bright flex items-center justify-center transition-colors"
+              >
+                2
+              </button>
+              <button
+                class="w-6 h-6 rounded text-on-surface-variant hover:bg-surface-bright flex items-center justify-center transition-colors"
+              >
+                3
+              </button>
+              <span class="text-on-surface-variant">...</span>
+              <button
+                class="w-6 h-6 rounded text-on-surface-variant hover:bg-surface-bright flex items-center justify-center transition-colors"
+              >
+                321
+              </button>
+            </div>
+            <button
+              class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-bright transition-colors shrink-0"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >chevron_right</span
+              >
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      // Mobile sidebar toggle
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+
+      function toggleSidebar(open) {
+        if (open) {
+          sidebar.classList.remove("-translate-x-full");
+          backdrop.classList.remove("hidden");
+          document.body.classList.add("menu-open");
+        } else {
+          sidebar.classList.add("-translate-x-full");
+          backdrop.classList.add("hidden");
+          document.body.classList.remove("menu-open");
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 768) {
+          backdrop.classList.add("hidden");
+          document.body.classList.remove("menu-open");
+        }
+      });
+    </script>
+  </body>
+</html>

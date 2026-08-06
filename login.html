@@ -1,0 +1,512 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login - ByteForge</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind Configuration (Injected from System Prompt) -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-container": "#8ed4eb",
+              "inverse-on-surface": "#2c3138",
+              "on-error": "#690005",
+              "primary-fixed": "#b6ebff",
+              "surface-container": "#1b2027",
+              "surface-bright": "#343941",
+              "on-error-container": "#ffdad6",
+              "inverse-surface": "#dee2ec",
+              secondary: "#8bd1e8",
+              "on-tertiary": "#003919",
+              outline: "#859399",
+              "inverse-primary": "#00677f",
+              surface: "#0f141b",
+              "tertiary-fixed": "#60ff99",
+              "surface-tint": "#47d6ff",
+              "tertiary-fixed-dim": "#00e479",
+              "on-primary-container": "#00566a",
+              "surface-container-low": "#171c23",
+              error: "#ffb4ab",
+              "tertiary-container": "#00de76",
+              "primary-fixed-dim": "#47d6ff",
+              background: "#0f141b",
+              "secondary-container": "#005d71",
+              "secondary-fixed": "#b2ebff",
+              "on-primary": "#003543",
+              "on-primary-fixed": "#001f28",
+              primary: "#a5e7ff",
+              "on-surface": "#dee2ec",
+              "on-background": "#dee2ec",
+              "primary-container": "#00d2ff",
+              "surface-container-high": "#252a32",
+              "on-tertiary-fixed": "#00210c",
+              "on-secondary": "#003642",
+              "on-secondary-fixed-variant": "#004e5f",
+              "error-container": "#93000a",
+              "secondary-fixed-dim": "#8bd1e8",
+              "on-tertiary-fixed-variant": "#005228",
+              "surface-container-highest": "#30353d",
+              "on-surface-variant": "#bbc9cf",
+              tertiary: "#00fe87",
+              "surface-container-lowest": "#090f15",
+              "outline-variant": "#3c494e",
+              "on-tertiary-container": "#005c2d",
+              "surface-dim": "#0f141b",
+              "surface-variant": "#30353d",
+              "on-primary-fixed-variant": "#004e60",
+              "on-secondary-fixed": "#001f27",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "margin-mobile": "16px",
+              gutter: "24px",
+              "margin-desktop": "48px",
+              "stack-xl": "64px",
+              "stack-xs": "8px",
+              unit: "4px",
+              "stack-md": "24px",
+              "container-max": "1440px",
+            },
+            fontFamily: {
+              "headline-md": ["Space Grotesk"],
+              "label-caps": ["Space Grotesk"],
+              "display-lg-mobile": ["Space Grotesk"],
+              "body-sm": ["Inter"],
+              "body-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "display-lg": ["Space Grotesk"],
+              "data-mono": ["JetBrains Mono"],
+            },
+            fontSize: {
+              "headline-md": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  fontWeight: "700",
+                },
+              ],
+              "body-sm": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  fontWeight: "400",
+                },
+              ],
+              "body-lg": [
+                "18px",
+                {
+                  lineHeight: "28px",
+                  fontWeight: "400",
+                },
+              ],
+              "body-md": [
+                "16px",
+                {
+                  lineHeight: "24px",
+                  fontWeight: "400",
+                },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "data-mono": [
+                "13px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Custom Styles for Glow and Inputs */
+      .glass-panel {
+        background: rgba(22, 27, 34, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 0 40px rgba(0, 210, 255, 0.05);
+      }
+
+      .input-glow:focus-within {
+        box-shadow: 0 0 15px rgba(0, 210, 255, 0.15);
+        border-color: #a5e7ff;
+      }
+
+      /* Scanline Overlay for Primary Button */
+      .scanline-btn {
+        position: relative;
+        overflow: hidden;
+      }
+      .scanline-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent 50%,
+          rgba(0, 0, 0, 0.1) 51%
+        );
+        background-size: 100% 4px;
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      /* Floating Label Logic */
+      .floating-input:focus ~ .floating-label,
+      .floating-input:not(:placeholder-shown) ~ .floating-label {
+        transform: translateY(-130%) scale(0.85);
+        color: #a5e7ff;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-surface min-h-screen flex items-center justify-center p-gutter relative overflow-hidden font-body-md selection:bg-primary selection:text-on-primary"
+  >
+    <!-- Abstract Background Pattern -->
+    <div
+      class="absolute inset-0 pointer-events-none z-0"
+      style="
+        background-image: radial-gradient(
+          circle at 50% 50%,
+          rgba(0, 210, 255, 0.05) 0%,
+          transparent 50%
+        );
+      "
+    ></div>
+    <div
+      class="absolute top-0 left-0 w-full h-full pointer-events-none z-0 opacity-20"
+      style="
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 32px 32px;
+      "
+    ></div>
+    <!-- Main Content Container -->
+    <main class="w-full max-w-[440px] z-10 relative">
+      <!-- Header Section -->
+      <div class="text-center mb-stack-md">
+        <h1
+          class="font-headline-md text-headline-md text-primary tracking-tighter mb-unit"
+        >
+          ByteForge
+        </h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">
+          Initialize connection sequence.
+        </p>
+      </div>
+      <!-- Login Card -->
+      <div class="glass-panel rounded-xl p-stack-md sm:p-margin-desktop">
+        <form class="flex flex-col gap-stack-md" id="loginForm">
+          <!-- Email Input -->
+          <div
+            class="relative input-glow rounded transition-all duration-300 border border-outline-variant bg-surface"
+          >
+            <input
+              class="floating-input peer w-full bg-transparent border-none text-on-surface focus:ring-0 px-4 pt-6 pb-2 placeholder-transparent font-body-md text-body-md"
+              id="email"
+              placeholder="Email"
+              required=""
+              type="email"
+            />
+            <label
+              class="floating-label absolute left-4 text-on-surface-variant transition-all duration-200 pointer-events-none font-label-caps text-label-caps origin-left"
+              for="email"
+              >Email Address</label
+            >
+            <span
+              class="material-symbols-outlined absolute right-4 top-4 text-on-surface-variant"
+              >mail</span
+            >
+          </div>
+          <!-- Password Input -->
+          <div
+            class="relative input-glow rounded transition-all duration-300 border border-outline-variant bg-surface"
+          >
+            <input
+              class="floating-input peer w-full bg-transparent border-none text-on-surface focus:ring-0 px-4 pt-6 pb-2 placeholder-transparent font-body-md text-body-md"
+              id="password"
+              placeholder="Password"
+              required=""
+              type="password"
+            />
+            <label
+              class="floating-label absolute left-4 text-on-surface-variant transition-all duration-200 pointer-events-none font-label-caps text-label-caps origin-left"
+              for="password"
+              >Password</label
+            >
+            <button
+              aria-label="Toggle password visibility"
+              class="absolute right-4 top-4 text-on-surface-variant hover:text-primary transition-colors"
+              id="togglePassword"
+              type="button"
+            >
+              <span class="material-symbols-outlined" id="visibilityIcon"
+                >visibility_off</span
+              >
+            </button>
+          </div>
+          <!-- Remember Me & Forgot Password -->
+          <div
+            class="flex justify-between items-center font-body-sm text-body-sm"
+          >
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <div class="relative flex items-center">
+                <input
+                  class="peer h-4 w-4 rounded-[2px] border-outline-variant bg-surface text-primary focus:ring-primary focus:ring-offset-background transition-all"
+                  type="checkbox"
+                />
+              </div>
+              <span
+                class="text-on-surface-variant group-hover:text-on-surface transition-colors"
+                >Remember Me</span
+              >
+            </label>
+            <a
+              class="text-primary hover:text-primary-fixed transition-colors font-label-caps text-label-caps"
+              href="#"
+              >Recover Key</a
+            >
+          </div>
+          <!-- Login Button -->
+          <button
+            onclick="window.location.href = 'index.html'"
+            class="scanline-btn w-full bg-primary text-on-primary font-label-caps text-label-caps py-4 rounded hover:bg-primary-fixed hover:shadow-[0_0_15px_rgba(165,231,255,0.4)] transition-all duration-300 flex items-center justify-center gap-2 mt-unit"
+            id="loginBtn"
+            type="submit"
+          >
+            <span id="btnText">Execute Login</span>
+            <span class="material-symbols-outlined text-[18px]" id="btnIcon"
+              >login</span
+            >
+            <!-- Loading Spinner (Hidden by default) -->
+            <svg
+              class="animate-spin hidden h-5 w-5 text-on-primary"
+              fill="none"
+              id="loadingSpinner"
+              viewbox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </button>
+        </form>
+        <div class="my-stack-md flex items-center">
+          <div class="flex-grow border-t border-outline-variant/30"></div>
+          <span
+            class="px-4 font-data-mono text-data-mono text-on-surface-variant"
+            >OR</span
+          >
+          <div class="flex-grow border-t border-outline-variant/30"></div>
+        </div>
+        <!-- Social/Admin Actions -->
+        <div class="flex flex-col gap-3">
+          <button
+            class="w-full bg-surface-container hover:bg-surface-bright border border-outline-variant/50 text-on-surface font-body-sm text-body-sm py-3 rounded flex items-center justify-center gap-3 transition-colors"
+            type="button"
+          >
+            <img
+              alt="Google"
+              class="w-5 h-5"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEBJyBeDtn8eOow9oUHAk7z2nN1a5sCL1XZP5u0yQwas7vn-H1zz7U1pIdT_s2utFlUwbkZ6yLijhd7X8rF7E04bYCKniB0XxMycSJC2R5PgFhQ4GcuQTK-Fw3xsg-BZEhUwfKpZ3j7c3VxoMJQW9rd_VhHd3onISzzsdAMw6njzR6efU8nlJwUpPpMgbREiZACRcqgsGgRjl6nduPc5z3wU32xhFd0165uWZ_LJBxW6BxAzSCTmJQdg"
+            />
+            Continue with Google
+          </button>
+          <button
+            onclick="window.location.href = '../admin/index.html'"
+            class="w-full bg-transparent border border-outline-variant hover:border-tertiary hover:bg-tertiary/5 text-on-surface-variant hover:text-tertiary font-data-mono text-data-mono py-3 rounded flex items-center justify-center gap-2 transition-all duration-300 group"
+            type="button"
+          >
+            <span
+              class="material-symbols-outlined text-[16px] group-hover:animate-pulse"
+              >terminal</span
+            >
+            Admin Override
+          </button>
+        </div>
+      </div>
+      <!-- Footer Links -->
+      <div class="text-center mt-stack-md">
+        <p class="font-body-sm text-body-sm text-on-surface-variant">
+          No access node?
+          <a
+            class="text-primary hover:underline underline-offset-4 ml-1"
+            href="#"
+            >Create Account</a
+          >
+        </p>
+      </div>
+    </main>
+    <!-- Toast Notification Container -->
+    <div
+      class="fixed bottom-margin-mobile right-margin-mobile z-50 flex flex-col gap-2"
+      id="toastContainer"
+    ></div>
+    <script>
+      // Form Interaction Logic
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("loginForm");
+        const togglePasswordBtn = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+        const visibilityIcon = document.getElementById("visibilityIcon");
+        const loginBtn = document.getElementById("loginBtn");
+        const btnText = document.getElementById("btnText");
+        const btnIcon = document.getElementById("btnIcon");
+        const loadingSpinner = document.getElementById("loadingSpinner");
+
+        // Password Visibility Toggle
+        togglePasswordBtn.addEventListener("click", () => {
+          const type =
+            passwordInput.getAttribute("type") === "password"
+              ? "text"
+              : "password";
+          passwordInput.setAttribute("type", type);
+          visibilityIcon.textContent =
+            type === "password" ? "visibility_off" : "visibility";
+        });
+
+        // Form Submission Handling
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
+
+          // Simple validation
+          if (!email || !password) {
+            showToast("Error: Missing credentials", "error");
+            return;
+          }
+
+          // Simulate Loading State
+          setLoadingState(true);
+
+          setTimeout(() => {
+            setLoadingState(false);
+            // Simulate successful login
+            if (email.includes("@")) {
+              showToast("Access Granted. Initializing workspace...", "success");
+            } else {
+              showToast("Error: Invalid node identifier", "error");
+            }
+          }, 1500);
+        });
+
+        function setLoadingState(isLoading) {
+          if (isLoading) {
+            btnText.classList.add("hidden");
+            btnIcon.classList.add("hidden");
+            loadingSpinner.classList.remove("hidden");
+            loginBtn.disabled = true;
+            loginBtn.classList.add("opacity-80", "cursor-not-allowed");
+          } else {
+            btnText.classList.remove("hidden");
+            btnIcon.classList.remove("hidden");
+            loadingSpinner.classList.add("hidden");
+            loginBtn.disabled = false;
+            loginBtn.classList.remove("opacity-80", "cursor-not-allowed");
+          }
+        }
+
+        // Toast Notification System
+        function showToast(message, type = "success") {
+          const toastContainer = document.getElementById("toastContainer");
+
+          const toast = document.createElement("div");
+          toast.className = `transform transition-all duration-300 translate-y-10 opacity-0 flex items-center gap-3 p-4 rounded shadow-lg border backdrop-blur-md font-data-mono text-data-mono ${
+            type === "success"
+              ? "bg-tertiary-container/10 border-tertiary/30 text-tertiary"
+              : "bg-error-container/10 border-error/30 text-error"
+          }`;
+
+          const icon = type === "success" ? "check_circle" : "warning";
+
+          toast.innerHTML = `
+                    <span class="material-symbols-outlined">${icon}</span>
+                    <span>${message}</span>
+                `;
+
+          toastContainer.appendChild(toast);
+
+          // Animate in
+          requestAnimationFrame(() => {
+            toast.classList.remove("translate-y-10", "opacity-0");
+          });
+
+          // Remove after 3 seconds
+          setTimeout(() => {
+            toast.classList.add("opacity-0", "translate-x-10");
+            setTimeout(() => toast.remove(), 300);
+          }, 3000);
+        }
+      });
+    </script>
+  </body>
+</html>

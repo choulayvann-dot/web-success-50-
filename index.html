@@ -1,0 +1,1112 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ByteForge - Product Catalog</title>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts (from design system) -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#dee2ec",
+              "tertiary-container": "#00de76",
+              "on-secondary-container": "#8ed4eb",
+              "on-surface-variant": "#bbc9cf",
+              "surface-tint": "#47d6ff",
+              "on-secondary-fixed": "#001f27",
+              "secondary-fixed-dim": "#8bd1e8",
+              "outline-variant": "#3c494e",
+              "on-error": "#690005",
+              "inverse-primary": "#00677f",
+              "on-error-container": "#ffdad6",
+              "on-secondary": "#003642",
+              "on-tertiary-fixed": "#00210c",
+              "on-tertiary": "#003919",
+              "on-primary-container": "#00566a",
+              "error-container": "#93000a",
+              primary: "#a5e7ff",
+              "surface-dim": "#0f141b",
+              background: "#0f141b",
+              "primary-fixed": "#b6ebff",
+              "on-primary": "#003543",
+              "tertiary-fixed": "#60ff99",
+              "on-tertiary-container": "#005c2d",
+              "surface-variant": "#30353d",
+              "secondary-fixed": "#b2ebff",
+              "surface-container-highest": "#30353d",
+              error: "#ffb4ab",
+              "on-background": "#dee2ec",
+              "tertiary-fixed-dim": "#00e479",
+              "surface-container-lowest": "#090f15",
+              "on-secondary-fixed-variant": "#004e5f",
+              "primary-container": "#00d2ff",
+              tertiary: "#00fe87",
+              "on-surface": "#dee2ec",
+              "surface-container": "#1b2027",
+              "on-primary-fixed": "#001f28",
+              "surface-container-low": "#171c23",
+              "inverse-on-surface": "#2c3138",
+              "secondary-container": "#005d71",
+              "primary-fixed-dim": "#47d6ff",
+              surface: "#0f141b",
+              "on-primary-fixed-variant": "#004e60",
+              "on-tertiary-fixed-variant": "#005228",
+              "surface-container-high": "#252a32",
+              "surface-bright": "#343941",
+              outline: "#859399",
+              secondary: "#8bd1e8",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              gutter: "24px",
+              unit: "4px",
+              "container-max": "1440px",
+              "stack-xs": "8px",
+              "margin-desktop": "48px",
+              "margin-mobile": "16px",
+              "stack-md": "24px",
+              "stack-xl": "64px",
+            },
+            fontFamily: {
+              "body-lg": ["Inter"],
+              "display-lg-mobile": ["Space Grotesk"],
+              "headline-md": ["Space Grotesk"],
+              "body-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "data-mono": ["JetBrains Mono"],
+              "display-lg": ["Space Grotesk"],
+              "label-caps": ["Space Grotesk"],
+            },
+            fontSize: {
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "display-lg-mobile": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "700" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "data-mono": [
+                "13px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+            },
+          },
+        },
+      };
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#dee2ec",
+              "tertiary-container": "#00de76",
+              "on-secondary-container": "#8ed4eb",
+              "on-surface-variant": "#bbc9cf",
+              "surface-tint": "#47d6ff",
+              "on-secondary-fixed": "#001f27",
+              "secondary-fixed-dim": "#8bd1e8",
+              "outline-variant": "#3c494e",
+              "on-error": "#690005",
+              "inverse-primary": "#00677f",
+              "on-error-container": "#ffdad6",
+              "on-secondary": "#003642",
+              "on-tertiary-fixed": "#00210c",
+              "on-tertiary": "#003919",
+              "on-primary-container": "#00566a",
+              "error-container": "#93000a",
+              primary: "#a5e7ff",
+              "surface-dim": "#0f141b",
+              background: "#0f141b",
+              "primary-fixed": "#b6ebff",
+              "on-primary": "#003543",
+              "tertiary-fixed": "#60ff99",
+              "on-tertiary-container": "#005c2d",
+              "surface-variant": "#30353d",
+              "secondary-fixed": "#b2ebff",
+              "surface-container-highest": "#30353d",
+              error: "#ffb4ab",
+              "on-background": "#dee2ec",
+              "tertiary-fixed-dim": "#00e479",
+              "surface-container-lowest": "#090f15",
+              "on-secondary-fixed-variant": "#004e5f",
+              "primary-container": "#00d2ff",
+              tertiary: "#00fe87",
+              "on-surface": "#dee2ec",
+              "surface-container": "#1b2027",
+              "on-primary-fixed": "#001f28",
+              "surface-container-low": "#171c23",
+              "inverse-on-surface": "#2c3138",
+              "secondary-container": "#005d71",
+              "primary-fixed-dim": "#47d6ff",
+              surface: "#0f141b",
+              "on-primary-fixed-variant": "#004e60",
+              "on-tertiary-fixed-variant": "#005228",
+              "surface-container-high": "#252a32",
+              "surface-bright": "#343941",
+              outline: "#859399",
+              secondary: "#8bd1e8",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              gutter: "24px",
+              unit: "4px",
+              "container-max": "1440px",
+              "stack-xs": "8px",
+              "margin-desktop": "48px",
+              "margin-mobile": "16px",
+              "stack-md": "24px",
+              "stack-xl": "64px",
+            },
+            fontFamily: {
+              "body-lg": ["Inter"],
+              "display-lg-mobile": ["Space Grotesk"],
+              "headline-md": ["Space Grotesk"],
+              "body-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "data-mono": ["JetBrains Mono"],
+              "display-lg": ["Space Grotesk"],
+              "label-caps": ["Space Grotesk"],
+            },
+            fontSize: {
+              "body-lg": [
+                "18px",
+                {
+                  lineHeight: "28px",
+                  fontWeight: "400",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": [
+                "16px",
+                {
+                  lineHeight: "24px",
+                  fontWeight: "400",
+                },
+              ],
+              "body-sm": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  fontWeight: "400",
+                },
+              ],
+              "data-mono": [
+                "13px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+
+      .scanline-overlay {
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0),
+          rgba(255, 255, 255, 0) 50%,
+          rgba(0, 0, 0, 0.1) 50%,
+          rgba(0, 0, 0, 0.1)
+        );
+        background-size: 100% 4px;
+      }
+
+      .glow-hover {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .glow-hover:hover {
+        box-shadow:
+          0 0 25px rgba(165, 231, 255, 0.4),
+          inset 0 0 15px rgba(165, 231, 255, 0.15);
+        border-color: #a5e7ff;
+      }
+
+      .shimmer-overlay {
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(255, 255, 255, 0.5),
+          transparent
+        );
+        transform: skewX(-20deg);
+      }
+
+      .animate-fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-float {
+          animation: float 8s ease-in-out infinite;
+        }
+
+        .shimmer-animated {
+          animation: shimmer 3s infinite linear;
+        }
+
+        .animate-fade-in-up {
+          animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animate-fade-in-up {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) scale(1.02);
+        }
+
+        50% {
+          transform: translateY(-15px) scale(1.02);
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          left: -100%;
+        }
+
+        20% {
+          left: 200%;
+        }
+
+        100% {
+          left: 200%;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      body {
+        background-color: #0a0b10;
+        color: theme("colors.on-background");
+      }
+
+      .glow-hover:hover {
+        box-shadow: 0 0 15px 0px rgba(165, 231, 255, 0.2);
+        border-color: theme("colors.primary");
+      }
+
+      .scanline-btn {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .scanline-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transform: skewX(-20deg);
+        transition: left 0.5s ease;
+      }
+
+      .scanline-btn:hover::after {
+        left: 150%;
+      }
+
+      /* Custom scrollbar for sidebar */
+      .custom-scroll::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scroll::-webkit-scrollbar-track {
+        background: theme("colors.surface-container-low");
+      }
+      .custom-scroll::-webkit-scrollbar-thumb {
+        background: theme("colors.outline-variant");
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body class="font-body-md text-body-md min-h-screen flex flex-col pt-[80px]">
+    <!-- TopNavBar (Shared Component) -->
+    <header
+      class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_0_15px_rgba(71,214,255,0.1)]"
+    >
+      <div
+        class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto"
+      >
+        <div
+          class="font-display-lg text-display-lg text-primary tracking-tighter"
+        >
+          ByteForge
+        </div>
+        <nav class="hidden md:flex gap-6">
+          <a
+            class="text-primary border-b-2 border-primary pb-1 font-body-md text-body-md active:scale-95 duration-200"
+            href="./index.html"
+            >Hardware</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 duration-300 px-2 py-1 rounded active:scale-95"
+            href="./systems.html"
+            >Systems</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 duration-300 px-2 py-1 rounded active:scale-95"
+            href="./deal.html"
+            >Deals</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 duration-300 px-2 py-1 rounded active:scale-95"
+            href="./support.html"
+            >Support</a
+          >
+        </nav>
+        <div class="flex items-center gap-4">
+          <div class="relative hidden md:block">
+            <span
+              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline"
+              >search</span
+            >
+            <input
+              class="bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none w-64 text-on-surface placeholder:text-on-surface-variant transition-all glow-hover"
+              placeholder="Search components..."
+              type="text"
+            />
+          </div>
+          <button
+            class="text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200 relative"
+          >
+            <span class="material-symbols-outlined">shopping_cart</span>
+            <span
+              class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"
+            ></span>
+          </button>
+          <button
+            onclick="window.location.href = 'login.html'"
+            class="text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200"
+          >
+            <span class="material-symbols-outlined">account_circle</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="pt-[80px] mt-[-70px]">
+      <!-- Hero Section -->
+      <section
+        class="relative w-full h-[600px] md:h-[750px] flex items-center overflow-hidden border-b border-outline-variant/30"
+      >
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+          <div
+            class="w-full h-full bg-cover bg-center opacity-60 hero-float"
+            data-alt="A highly detailed, cinematic wide shot of a futuristic, custom-built high-end gaming PC inside a dark, sleek laboratory. The PC features glowing cyan liquid cooling tubes, intricate metallic armor plating, and vibrant internal RGB lighting. The environment is bathed in deep obsidian shadows with stark, high-tech cyan and emerald neon reflections bouncing off matte dark surfaces. The mood is powerful, precision-engineered, and incredibly advanced, fitting a premium dark gamer-tech aesthetic."
+            style="
+              background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCYSgHT1ShMvW-3am0Otro2IDAyhDz_lcIHhGcuw2-b1JuovQOlYKV0zPebdcH4ehqhzldlv7MOfxpEouGNtnt9zF-SMEgo4CqZ-D2AYbpkqDWbQzCu3mWmg3Ahq15c09sJ23x5X0lZFdadEjRPMfuGZWSkI2AFkVdReBwKMRGLYp7_cWI3KCNhK6fDtwBT33ExVMkkcmAJLmXmINoZSd2TjIXo4Fnee8iERstIcijRs5YQSBp7TK6RmA&quot;);
+            "
+          ></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"
+          ></div>
+        </div>
+        <div class="relative z-10 w-full max-w-container-max mx-auto px-gutter">
+          <div class="max-w-2xl">
+            <span
+              class="font-label-caps text-label-caps text-tertiary tracking-widest uppercase mb-stack-xs inline-block bg-tertiary/10 px-3 py-1 rounded border border-tertiary/20 shadow-[0_0_10px_rgba(0,254,135,0.2)]"
+              >Next-Gen Architecture</span
+            >
+            <h1
+              class="font-display-lg text-display-lg text-on-surface mb-stack-md mt-stack-xs"
+            >
+              Forge Your <br /><span class="text-primary"
+                >Ultimate Reality.</span
+              >
+            </h1>
+            <p
+              class="font-body-lg text-body-lg text-on-surface-variant mb-stack-xl max-w-xl"
+            >
+              Precision-engineered components for zero-compromise performance.
+              Design a system that pushes the boundaries of computation and
+              rendering.
+            </p>
+            <div class="flex gap-4">
+              <button
+                class="relative bg-primary text-on-primary font-headline-md text-headline-md py-3 px-8 rounded flex items-center gap-2 overflow-hidden hover:brightness-110 transition-all shadow-[0_0_20px_rgba(165,231,255,0.3)] active:scale-95 group"
+              >
+                <div
+                  class="absolute inset-0 scanline-overlay pointer-events-none opacity-50"
+                ></div>
+                <div
+                  class="shimmer-overlay shimmer-animated pointer-events-none"
+                ></div>
+                <span class="relative z-10">Build Your Own</span>
+                <span
+                  class="material-symbols-outlined relative z-10"
+                  data-icon="build"
+                  >build</span
+                >
+              </button>
+              <button
+                class="border border-primary text-primary font-headline-md text-headline-md py-3 px-8 rounded hover:bg-primary/10 transition-all active:scale-95"
+              >
+                Explore Systems
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Container for remaining sections -->
+      <div
+        class="max-w-container-max mx-auto px-gutter py-stack-xl flex flex-col gap-stack-xl"
+      >
+        <!-- Category Grid (Bento/Glassmorphism) -->
+        <section>
+          <div class="flex justify-between items-end mb-stack-md">
+            <h2
+              class="font-headline-md text-headline-md text-on-surface border-l-4 border-primary pl-4"
+            >
+              Hardware Matrix
+            </h2>
+            <a
+              class="font-body-sm text-body-sm text-primary hover:underline flex items-center gap-1 transition-all"
+              href="#"
+              >View All Categories
+              <span
+                class="material-symbols-outlined text-[16px]"
+                data-icon="arrow_forward"
+                >arrow_forward</span
+              ></a
+            >
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px]">
+            <!-- GPUs (Large Span) -->
+            <a
+              class="group md:col-span-2 relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 glow-hover transition-all duration-500 animate-fade-in-up"
+              href="#"
+              style="animation-delay: 0.1s"
+            >
+              <div
+                class="absolute inset-0 backdrop-blur-md bg-surface-container/40 z-10 transition-all duration-500 group-hover:bg-surface-container/20"
+              ></div>
+              <div
+                class="absolute inset-0 bg-cover bg-center z-0 opacity-50 group-hover:scale-110 transition-transform duration-1000 ease-out"
+                data-alt="Close-up macro photography of a massive, top-tier graphics card with a dark brushed metal shroud and glowing cyan accents. The intricate fin stacks and heat pipes are visible. Dark, moody studio lighting highlights the precision engineering and premium materials, perfectly aligning with a sophisticated high-performance hardware aesthetic."
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAhaSKQ8VoeFgZgyyGAnSX2yXw0NjPEX_L8G373hYptNgRyAH27ZVW36GJTFu7OxynWkWZUMSaEFXHEQkhPkXfYjtQ8hGQetSMiwnTh--bXrHxe7eG0hEISBWM6XXnc_PK0GylJyvyWP9zMcTOBkZb95T4pbf-IlTn7xh5m8lJWnIwo0CQFJhK1P8xLeJ-kqZuzXe-3xocevnnw6WgS7uLn55vVSG3fvtr7jehSUkU8WfIfih8hovHWIA&quot;);
+                "
+              ></div>
+              <div class="relative z-20 p-6 h-full flex flex-col justify-end">
+                <h3
+                  class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors duration-300"
+                >
+                  Graphics Processors
+                </h3>
+                <p
+                  class="font-body-sm text-body-sm text-on-surface-variant mt-1 group-hover:text-on-surface transition-colors duration-300"
+                >
+                  Unleash definitive rendering power.
+                </p>
+              </div>
+              <div
+                class="absolute top-6 right-6 z-20 bg-surface/80 p-2 rounded-full border border-outline-variant/30 group-hover:border-primary/50 group-hover:shadow-[0_0_15px_rgba(165,231,255,0.4)] transition-all duration-300"
+              >
+                <span
+                  class="material-symbols-outlined text-primary"
+                  data-icon="memory"
+                  >memory</span
+                >
+              </div>
+            </a>
+            <!-- CPUs -->
+            <a
+              class="group relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 glow-hover transition-all duration-500 animate-fade-in-up"
+              href="#"
+              style="animation-delay: 0.2s"
+            >
+              <div
+                class="absolute inset-0 backdrop-blur-md bg-surface-container/40 z-10 transition-all duration-500 group-hover:bg-surface-container/20"
+              ></div>
+              <div
+                class="absolute inset-0 bg-cover bg-center z-0 opacity-50 group-hover:scale-110 transition-transform duration-1000 ease-out"
+                data-alt="A solitary, powerful desktop CPU resting on an illuminated high-tech dark glass surface. Subtle circuit board traces glow in the background with emerald and cyan light. The metallic lid of the processor catches a sharp rim light, emphasizing raw compute power and modern corporate tech aesthetics."
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuD-OCL2uT5C3QDFBvNI-om_ZJP8IFlZPKHWBJXLV7Bfef45DWeLqGbl0kNEsnBIpz3InwbrxJnnG1VmmcWE_6y5mlzG7YhmXwW_ZFIVVzfENtsXDuhNUKOaZqmi_SCFkaynjB1iujml6kCHwMBEBULu_CaNLDx5bBzQah-2Brs8gtbrUKBT30h_M91hxEhHkNdPC7gMxEqNXMvX8WbKqiogwKkmo93Po0IGvZbMbVlferV5yqSDBHrrtA&quot;);
+                "
+              ></div>
+              <div class="relative z-20 p-6 h-full flex flex-col justify-end">
+                <h3
+                  class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors duration-300"
+                >
+                  Processors
+                </h3>
+                <p
+                  class="font-body-sm text-body-sm text-on-surface-variant mt-1 group-hover:text-on-surface transition-colors duration-300"
+                >
+                  The core of absolute performance.
+                </p>
+              </div>
+            </a>
+            <!-- Laptops -->
+            <a
+              class="group relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 glow-hover transition-all duration-500 animate-fade-in-up"
+              href="#"
+              style="animation-delay: 0.3s"
+            >
+              <div
+                class="absolute inset-0 backdrop-blur-md bg-surface-container/40 z-10 transition-all duration-500 group-hover:bg-surface-container/20"
+              ></div>
+              <div
+                class="absolute inset-0 bg-cover bg-center z-0 opacity-50 group-hover:scale-110 transition-transform duration-1000 ease-out"
+                data-alt="A sleek, ultra-thin high-performance gaming laptop positioned slightly open in a dark environment. The keyboard is backlit with a precise icy blue glow. The chassis is matte black anodized aluminum. It looks stealthy, portable, yet incredibly potent, fitting the precision-engineered luxury theme."
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDAWb-Sl8XuhBOVz4e7cm-gtWEWsOkTJfQF5Q05yYeSGYeTKCKtVp-U-AonV_xVGSgkcAcMxP1DKVUJODplGuVHSaoK9mXybzzMNwJypT_oDXUcnt3cANkcWYVHd27rvqLlmY8N0a6b-fobGnDbOGuh6Q-ZOMfV8vNxTrq7A6o453XFSgmo_IhHKYJeQY7kX3SypmtfczPW5RdMGDTg88pHcyxoTKk52aIudHXlCw9WPYkSX1BoOHFcgg&quot;);
+                "
+              ></div>
+              <div class="relative z-20 p-6 h-full flex flex-col justify-end">
+                <h3
+                  class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors duration-300"
+                >
+                  Mobile Workstations
+                </h3>
+              </div>
+            </a>
+            <!-- Peripherals (Span 2) -->
+            <a
+              class="group md:col-span-2 relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 glow-hover transition-all duration-500 animate-fade-in-up"
+              href="#"
+              style="animation-delay: 0.4s"
+            >
+              <div
+                class="absolute inset-0 backdrop-blur-md bg-surface-container/40 z-10 transition-all duration-500 group-hover:bg-surface-container/20"
+              ></div>
+              <div
+                class="absolute inset-0 bg-cover bg-center z-0 opacity-50 group-hover:scale-110 transition-transform duration-1000 ease-out"
+                data-alt="An array of premium gaming peripherals including a mechanical keyboard, a wireless precision mouse, and an audiophile headset arranged on a dark, textured desk mat. Minimalist RGB lighting accents the edges in primary cyan. The composition is clean, highly structured, and data-rich."
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCabPL8zN0MjFYj-QpmfuoRpyAo4fOWJr2aHaVIyKXLHnubuvGVXZJc7pIh5TRhDWrgIsrCbygVa3WrPbyMqRf3Z-Cw2AtHlt_Q8OrK9_JRxZwm4yoy0RsjmBz9ub6kbwN9f-e_v3snUSmCE0riISQMrSpp7e_FF5u96WJR-w1dUz3azHVtsHh9mnx-pqgufA0eGY0RxEQ9pEGDDZGrEDP0lMoAbhFFF8SzL7-EQ_OgYRMPSxsJEiRi5w&quot;);
+                "
+              ></div>
+              <div class="relative z-20 p-6 h-full flex flex-col justify-end">
+                <h3
+                  class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors duration-300"
+                >
+                  Tactile Peripherals
+                </h3>
+                <p
+                  class="font-body-sm text-body-sm text-on-surface-variant mt-1 group-hover:text-on-surface transition-colors duration-300"
+                >
+                  Control vectors for maximum APM.
+                </p>
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <main
+      class="flex-grow flex max-w-container-max mx-auto w-full px-4 md:px-gutter py-stack-md gap-gutter"
+    >
+      <!-- Sidebar Filters -->
+      <aside
+        class="w-64 hidden lg:flex flex-col gap-stack-md flex-shrink-0 h-[calc(100vh-120px)] sticky top-[100px] custom-scroll overflow-y-auto pr-2"
+      >
+        <div
+          class="flex items-center gap-2 text-on-surface pb-2 border-b border-outline-variant/30"
+        >
+          <span class="material-symbols-outlined text-primary"
+            >filter_list</span
+          >
+          <span class="font-headline-md text-body-lg">Filters</span>
+        </div>
+        <!-- Categories -->
+        <div class="flex flex-col gap-2">
+          <h3
+            class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+          >
+            Categories
+          </h3>
+          <div class="flex flex-col gap-1">
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input
+                checked=""
+                class="form-checkbox rounded bg-surface border-outline-variant text-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-offset-transparent"
+                type="checkbox"
+              />
+              <span
+                class="text-body-sm text-on-surface group-hover:text-primary transition-colors"
+                >Graphics Cards</span
+              >
+              <span class="text-data-mono text-data-mono text-outline ml-auto"
+                >124</span
+              >
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input
+                class="form-checkbox rounded bg-surface border-outline-variant text-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-offset-transparent"
+                type="checkbox"
+              />
+              <span
+                class="text-body-sm text-on-surface-variant group-hover:text-primary transition-colors"
+                >Motherboards</span
+              >
+              <span class="text-data-mono text-data-mono text-outline ml-auto"
+                >86</span
+              >
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input
+                class="form-checkbox rounded bg-surface border-outline-variant text-primary focus:ring-primary/50 focus:ring-offset-0 focus:ring-offset-transparent"
+                type="checkbox"
+              />
+              <span
+                class="text-body-sm text-on-surface-variant group-hover:text-primary transition-colors"
+                >Processors</span
+              >
+              <span class="text-data-mono text-data-mono text-outline ml-auto"
+                >52</span
+              >
+            </label>
+          </div>
+        </div>
+        <!-- Price Range -->
+        <div class="flex flex-col gap-2">
+          <h3
+            class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+          >
+            Price Range
+          </h3>
+          <div class="flex gap-2">
+            <input
+              class="w-full bg-surface-container border border-outline-variant rounded p-2 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+              placeholder="Min"
+              type="number"
+            />
+            <input
+              class="w-full bg-surface-container border border-outline-variant rounded p-2 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+              placeholder="Max"
+              type="number"
+            />
+          </div>
+        </div>
+        <!-- Specs Filter: VRAM -->
+        <div class="flex flex-col gap-2">
+          <h3
+            class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+          >
+            VRAM
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <button
+              class="px-3 py-1 bg-primary/10 border border-primary text-primary rounded text-data-mono text-data-mono hover:bg-primary/20 transition-colors"
+            >
+              24GB
+            </button>
+            <button
+              class="px-3 py-1 bg-surface-container border border-outline-variant text-on-surface-variant rounded text-data-mono text-data-mono hover:border-primary hover:text-primary transition-colors"
+            >
+              16GB
+            </button>
+            <button
+              class="px-3 py-1 bg-surface-container border border-outline-variant text-on-surface-variant rounded text-data-mono text-data-mono hover:border-primary hover:text-primary transition-colors"
+            >
+              12GB
+            </button>
+            <button
+              class="px-3 py-1 bg-surface-container border border-outline-variant text-on-surface-variant rounded text-data-mono text-data-mono hover:border-primary hover:text-primary transition-colors"
+            >
+              8GB
+            </button>
+          </div>
+        </div>
+        <button
+          class="mt-auto py-2 px-4 border border-primary text-primary rounded hover:bg-primary/10 transition-colors font-body-sm text-body-sm"
+        >
+          Reset Filters
+        </button>
+      </aside>
+      <!-- Product Grid Area -->
+      <div class="flex-grow flex flex-col gap-stack-md min-w-0">
+        <!-- Controls Bar -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-4 bg-surface-container-low p-4 rounded border border-outline-variant/30"
+        >
+          <div class="font-headline-md text-headline-md text-on-surface">
+            Graphics Cards
+            <span class="text-body-sm text-outline font-normal ml-2"
+              >124 Results</span
+            >
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-body-sm text-on-surface-variant">Sort by:</span>
+              <select
+                class="bg-surface border border-outline-variant rounded p-1.5 text-body-sm text-on-surface focus:border-primary focus:ring-0 outline-none cursor-pointer"
+              >
+                <option>Performance (High to Low)</option>
+                <option>Price (Low to High)</option>
+                <option>Price (High to Low)</option>
+                <option>Newest Arrivals</option>
+              </select>
+            </div>
+            <div
+              class="hidden sm:flex gap-1 border border-outline-variant rounded p-0.5 bg-surface"
+            >
+              <button
+                class="p-1 rounded bg-secondary-container text-on-secondary-container"
+              >
+                <span class="material-symbols-outlined text-sm">grid_view</span>
+              </button>
+              <button
+                class="p-1 rounded text-on-surface-variant hover:text-on-surface"
+              >
+                <span class="material-symbols-outlined text-sm">view_list</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter">
+          <!-- Product Card 1 -->
+          <div
+            class="group bg-[#161b22] border border-white/5 rounded-lg overflow-hidden flex flex-col transition-all duration-300 glow-hover relative"
+          >
+            <div class="absolute top-2 right-2 z-10 flex gap-2">
+              <span
+                class="bg-tertiary-container/20 text-tertiary border border-tertiary/30 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm"
+                >In Stock</span
+              >
+            </div>
+            <div
+              class="h-48 w-full bg-surface-container-lowest relative overflow-hidden p-4 flex items-center justify-center"
+            >
+              <!-- Placeholder for GPU Image -->
+              <div
+                class="bg-contain bg-no-repeat bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-500"
+                data-alt="A highly detailed, studio-lit render of a futuristic, high-end PC graphics card with aggressive geometric shrouding, glowing cyan RGB accents, and massive cooling fans. The setting is a pristine dark environment with subtle rim lighting that emphasizes the premium metallic and matte black textures. The mood is powerful, precision-engineered, and intimidatingly fast."
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAbCzwe3k9ZDKrJef8kGJPLXWh_TFrRrZfE5vuFL6KBcUTrvbbm4HImZ11-3oS5hx-rg-o4oVLB-vH1hDykF5QUYIhBPt0xDnjh8IXmQc_VEgMqKLQKKZA-t8D_fSykhD4YJOP-WbX6OXjO6RG4_pGHXSXmWcBVQqB3bZ1mquV4drZyieNG9OlXvjynw7BGZIRdWMrDprmAmVZH8xxPyB3KoDaXnr6mTc_8wZj76CIpcfU5YXte7mNRMw&quot;);
+                "
+              ></div>
+            </div>
+            <div
+              class="p-4 flex flex-col flex-grow gap-2 border-t border-white/5"
+            >
+              <div class="text-label-caps font-label-caps text-secondary mb-1">
+                NVIDIA / RTX 4090
+              </div>
+              <h3
+                class="font-body-lg text-body-lg text-on-surface font-medium leading-tight group-hover:text-primary transition-colors"
+              >
+                Aorus GeForce RTX 4090 Master 24G
+              </h3>
+              <div class="flex flex-wrap gap-1 mt-2">
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >24GB GDDR6X</span
+                >
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >2550 MHz</span
+                >
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >450W</span
+                >
+              </div>
+              <div class="mt-auto pt-4 flex items-center justify-between">
+                <div class="font-data-mono text-lg text-on-surface font-bold">
+                  $1,999.99
+                </div>
+                <button
+                  onclick="window.location.href = 'pay-buy.html'"
+                  class="bg-primary text-on-primary p-2 rounded scanline-btn"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >add_shopping_cart</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 2 -->
+          <div
+            class="group bg-[#161b22] border border-white/5 rounded-lg overflow-hidden flex flex-col transition-all duration-300 glow-hover relative"
+          >
+            <div class="absolute top-2 right-2 z-10 flex gap-2">
+              <span
+                class="bg-error-container/20 text-error border border-error/30 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm"
+                >Low Stock</span
+              >
+            </div>
+            <div
+              class="h-48 w-full bg-surface-container-lowest relative overflow-hidden p-4 flex items-center justify-center"
+            >
+              <div
+                class="bg-contain bg-no-repeat bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-500"
+                data-alt="A sleek, liquid-cooled high-performance graphics card suspended in a dark, minimalist tech environment. The card features brushed aluminum accents, subtle white LED lighting on the branding, and exposed copper heat pipes. The scene uses dramatic side lighting to highlight the precision engineering and sleek corporate-gamer aesthetic of the hardware."
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDVoamLjT3E0qxV7Bl_h0FWrSvfBP-0ZwR0ag7Zxt-1cM_2Mhaj8Ca9sPLdOJrYOZM_ZiFRPw-Dh22HDfUC3PzFEHVHTk2mD4gZC7QVp39e3E-dfrKnb6BbFJZOe5O4ySnG9TWrHV8v8agD0ECGWMvqkVEVmtOrLbi0nr1yvSd8QO4bEj1ZvdWWmUp9aLgP8JMelqqMc8VfrYO-YtZ71LXQGPan_CbfEJVNKsfR6HdortEWK3Jv174MRQ&quot;);
+                "
+              ></div>
+            </div>
+            <div
+              class="p-4 flex flex-col flex-grow gap-2 border-t border-white/5"
+            >
+              <div class="text-label-caps font-label-caps text-secondary mb-1">
+                AMD / RX 7900 XTX
+              </div>
+              <h3
+                class="font-body-lg text-body-lg text-on-surface font-medium leading-tight group-hover:text-primary transition-colors"
+              >
+                Sapphire Nitro+ Radeon RX 7900 XTX
+              </h3>
+              <div class="flex flex-wrap gap-1 mt-2">
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >24GB GDDR6</span
+                >
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >2680 MHz</span
+                >
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >355W</span
+                >
+              </div>
+              <div class="mt-auto pt-4 flex items-center justify-between">
+                <div class="font-data-mono text-lg text-on-surface font-bold">
+                  $1,099.99
+                </div>
+                <button
+                  onclick="window.location.href = 'pay-buy.html'"
+                  class="bg-primary text-on-primary p-2 rounded scanline-btn"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >add_shopping_cart</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Product Card 3 -->
+          <div
+            class="group bg-[#161b22] border border-white/5 rounded-lg overflow-hidden flex flex-col transition-all duration-300 glow-hover relative opacity-80 hover:opacity-100"
+          >
+            <div class="absolute top-2 right-2 z-10 flex gap-2">
+              <span
+                class="bg-surface-variant text-outline border border-outline-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm"
+                >Out of Stock</span
+              >
+            </div>
+            <div
+              class="h-48 w-full bg-surface-container-lowest relative overflow-hidden p-4 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-500"
+            >
+              <div
+                class="bg-contain bg-no-repeat bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-500"
+                data-alt="A menacing, massive triple-slot graphics card with an angular, stealth-bomber inspired shroud. The card sits on a reflective obsidian surface under low-key lighting that emphasizes its sheer size and dark grey metallic finish. The overall mood is serious, heavy-duty, and extremely capable for professional gaming setups."
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAskxlacxbdLKMHMS3WDhWEKZGAMtUVg_hLSF9P76G8kGPnzPGjg3HWHPbjvhlp1YbpKHJ9pcXjqUIBmWTdN9D9gNx_iROiOTdysDTNgQFfkTNnNaeXv-qd1feb7VXvWV879yPQtDjItAEMnCouAschmTF-NeiGPWT6SpBxgAOB12p9J36mKV7rPBrGjMKVPMrhCAxgflqNGbcEgOU2kIQvKbKM9VecvRBaRrJbnNh1Amld8XmVf_zwfg&quot;);
+                "
+              ></div>
+            </div>
+            <div
+              class="p-4 flex flex-col flex-grow gap-2 border-t border-white/5"
+            >
+              <div class="text-label-caps font-label-caps text-secondary mb-1">
+                NVIDIA / RTX 4080
+              </div>
+              <h3
+                class="font-body-lg text-body-lg text-on-surface font-medium leading-tight group-hover:text-primary transition-colors"
+              >
+                ASUS ROG Strix GeForce RTX 4080
+              </h3>
+              <div class="flex flex-wrap gap-1 mt-2">
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >16GB GDDR6X</span
+                >
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >2535 MHz</span
+                >
+                <span
+                  class="px-2 py-0.5 bg-surface border border-outline-variant rounded text-data-mono text-[11px] text-on-surface-variant"
+                  >320W</span
+                >
+              </div>
+              <div class="mt-auto pt-4 flex items-center justify-between">
+                <div
+                  class="font-data-mono text-lg text-on-surface-variant font-bold"
+                >
+                  $1,399.99
+                </div>
+                <button
+                  class="border border-outline text-outline p-2 rounded cursor-not-allowed"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >notifications</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Pagination -->
+        <div
+          class="flex justify-center items-center gap-2 mt-stack-md pt-4 border-t border-outline-variant/30"
+        >
+          <button
+            class="p-2 border border-outline-variant rounded hover:bg-surface-variant text-on-surface-variant transition-colors disabled:opacity-50"
+          >
+            <span class="material-symbols-outlined text-sm">chevron_left</span>
+          </button>
+          <button
+            class="w-8 h-8 rounded bg-primary text-on-primary font-data-mono text-body-sm flex items-center justify-center"
+          >
+            1
+          </button>
+          <button
+            class="w-8 h-8 rounded border border-outline-variant hover:border-primary hover:text-primary text-on-surface-variant font-data-mono text-body-sm flex items-center justify-center transition-colors"
+          >
+            2
+          </button>
+          <button
+            class="w-8 h-8 rounded border border-outline-variant hover:border-primary hover:text-primary text-on-surface-variant font-data-mono text-body-sm flex items-center justify-center transition-colors"
+          >
+            3
+          </button>
+          <span class="text-on-surface-variant px-1">...</span>
+          <button
+            class="w-8 h-8 rounded border border-outline-variant hover:border-primary hover:text-primary text-on-surface-variant font-data-mono text-body-sm flex items-center justify-center transition-colors"
+          >
+            12
+          </button>
+          <button
+            class="p-2 border border-outline-variant rounded hover:bg-surface-variant hover:text-primary text-on-surface-variant transition-colors"
+          >
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

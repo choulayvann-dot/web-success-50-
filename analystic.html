@@ -1,0 +1,827 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Analytics Dashboard - ByteForge</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#003919",
+              primary: "#a5e7ff",
+              error: "#ffb4ab",
+              outline: "#859399",
+              "inverse-on-surface": "#2c3138",
+              "on-error-container": "#ffdad6",
+              "inverse-primary": "#00677f",
+              "secondary-fixed-dim": "#8bd1e8",
+              "surface-container": "#1b2027",
+              "inverse-surface": "#dee2ec",
+              "on-secondary-fixed-variant": "#004e5f",
+              "on-secondary-container": "#8ed4eb",
+              "on-background": "#dee2ec",
+              "primary-container": "#00d2ff",
+              "tertiary-fixed": "#60ff99",
+              "surface-container-highest": "#30353d",
+              background: "#0f141b",
+              "surface-dim": "#0f141b",
+              "surface-variant": "#30353d",
+              "surface-container-high": "#252a32",
+              "on-error": "#690005",
+              "on-primary": "#003543",
+              "secondary-fixed": "#b2ebff",
+              surface: "#0f141b",
+              secondary: "#8bd1e8",
+              "on-primary-fixed": "#001f28",
+              "surface-tint": "#47d6ff",
+              "on-surface-variant": "#bbc9cf",
+              "tertiary-container": "#00de76",
+              "error-container": "#93000a",
+              "secondary-container": "#005d71",
+              "on-secondary": "#003642",
+              "surface-container-low": "#171c23",
+              "on-tertiary-fixed": "#00210c",
+              "surface-bright": "#343941",
+              "on-tertiary-container": "#005c2d",
+              "on-secondary-fixed": "#001f27",
+              "primary-fixed-dim": "#47d6ff",
+              "tertiary-fixed-dim": "#00e479",
+              "on-surface": "#dee2ec",
+              "outline-variant": "#3c494e",
+              tertiary: "#00fe87",
+              "on-primary-container": "#00566a",
+              "on-primary-fixed-variant": "#004e60",
+              "on-tertiary-fixed-variant": "#005228",
+              "surface-container-lowest": "#090f15",
+              "primary-fixed": "#b6ebff",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              unit: "4px",
+              "margin-desktop": "48px",
+              "stack-xs": "8px",
+              "margin-mobile": "16px",
+              "container-max": "1440px",
+              gutter: "24px",
+              "stack-md": "24px",
+              "stack-xl": "64px",
+            },
+            fontFamily: {
+              "display-lg-mobile": ["Space Grotesk"],
+              "data-mono": ["JetBrains Mono"],
+              "display-lg": ["Space Grotesk"],
+              "body-sm": ["Inter"],
+              "headline-md": ["Space Grotesk"],
+              "body-md": ["Inter"],
+              "label-caps": ["Space Grotesk"],
+              "body-lg": ["Inter"],
+            },
+            fontSize: {
+              "display-lg-mobile": [
+                "28px",
+                { lineHeight: "36px", fontWeight: "700" },
+              ],
+              "data-mono": [
+                "13px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass-panel {
+        background: rgba(22, 27, 34, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .glow-hover:hover {
+        box-shadow: 0 0 15px rgba(165, 231, 255, 0.2);
+        border-color: rgba(165, 231, 255, 0.5);
+        transition: all 0.3s ease;
+      }
+
+      .table-row-hover:hover {
+        background: rgba(165, 231, 255, 0.05);
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3c494e;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a5e7ff;
+      }
+
+      /* Mobile sidebar */
+      #sidebar {
+        transition: transform 0.3s ease;
+      }
+      #sidebar-backdrop {
+        transition: opacity 0.3s ease;
+      }
+      body.menu-open {
+        overflow: hidden;
+      }
+      @media (min-width: 768px) {
+        body.menu-open {
+          overflow: auto;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-surface font-body-md antialiased min-h-screen flex"
+  >
+    <!-- Mobile sidebar backdrop -->
+    <div
+      id="sidebar-backdrop"
+      class="fixed inset-0 bg-black/60 z-30 hidden md:hidden"
+      onclick="toggleSidebar(false)"
+    ></div>
+
+    <!-- SideNavBar -->
+    <nav
+      id="sidebar"
+      class="bg-surface-container-low h-screen w-64 max-w-[80vw] fixed left-0 top-0 z-40 border-r border-outline-variant flex flex-col py-stack-md shrink-on-click -translate-x-full md:translate-x-0"
+    >
+      <div
+        class="px-gutter mb-stack-xl flex items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-4 min-w-0">
+          <div
+            class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0"
+          >
+            <span
+              class="material-symbols-outlined font-variation-settings: 'FILL' 1;"
+              >admin_panel_settings</span
+            >
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-headline-md text-headline-md text-primary truncate">
+              Forge Command
+            </h1>
+            <p class="font-data-mono text-data-mono text-on-surface-variant">
+              System Admin
+            </p>
+          </div>
+        </div>
+        <!-- Close button, mobile only -->
+        <button
+          class="md:hidden text-on-surface-variant hover:text-primary p-1 shrink-0"
+          onclick="toggleSidebar(false)"
+          aria-label="Close menu"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <ul class="flex-1 px-4 space-y-2 overflow-y-auto">
+        <li>
+          <a
+            class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:glow-primary transition-all"
+            href="./index.html"
+          >
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-body-md">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a
+            class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:glow-primary transition-all"
+            href="./inventory.html"
+          >
+            <span class="material-symbols-outlined">inventory_2</span>
+            <span class="font-body-md">Inventory</span>
+          </a>
+        </li>
+        <li>
+          <a
+            class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:glow-primary transition-all"
+            href="./order.html"
+          >
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="font-body-md">Orders</span>
+          </a>
+        </li>
+        <li>
+          <a
+            class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:glow-primary transition-all"
+            href="./customer.html"
+          >
+            <span class="material-symbols-outlined">group</span>
+            <span class="font-body-md">Customers</span>
+          </a>
+        </li>
+        <li>
+          <a
+            class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-primary hover:glow-primary transition-all"
+            href="./analystic.html"
+          >
+            <span class="material-symbols-outlined">leaderboard</span>
+            <span class="font-body-md font-semibold">Analytics</span>
+          </a>
+        </li>
+        <li>
+          <a
+            class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:glow-primary transition-all"
+            href="./setting.html"
+          >
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-body-md">Settings</span>
+          </a>
+        </li>
+      </ul>
+      <div class="px-4 mt-auto space-y-4">
+        <button
+          class="w-full bg-primary/10 border border-primary text-primary py-2 rounded-lg font-body-sm hover:bg-primary/20 transition-colors flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined">rocket_launch</span> Deploy
+          Update
+        </button>
+        <a
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-error transition-colors"
+          href="#"
+        >
+          <span class="material-symbols-outlined">logout</span>
+          <span class="font-body-md">Logout</span>
+        </a>
+      </div>
+    </nav>
+    <!-- Main Content -->
+    <main
+      class="flex-1 md:ml-64 p-margin-mobile md:p-gutter max-w-container-max mx-auto overflow-y-auto w-full"
+    >
+      <!-- Header -->
+      <header
+        class="flex flex-col md:flex-row justify-between items-start md:items-center mb-stack-md gap-4"
+      >
+        <div class="flex items-start gap-3">
+          <!-- Hamburger, mobile/tablet only -->
+          <button
+            class="md:hidden text-on-surface-variant hover:text-primary p-2 -ml-2 rounded hover:bg-surface-variant transition-colors shrink-0"
+            onclick="toggleSidebar(true)"
+            aria-label="Open menu"
+          >
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div>
+            <h2
+              class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tighter"
+            >
+              Analytics Overview
+            </h2>
+            <p class="font-body-md text-on-surface-variant">
+              Real-time performance metrics and sales data.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 w-full md:w-auto">
+          <div class="relative flex-1 md:w-64">
+            <span
+              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline"
+              >calendar_today</span
+            >
+            <input
+              class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 font-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all cursor-pointer"
+              readonly=""
+              type="text"
+              value="Last 30 Days"
+            />
+          </div>
+          <button
+            class="bg-primary text-on-primary px-4 py-2 rounded-lg font-body-sm font-medium flex items-center gap-2 hover:bg-primary-fixed transition-colors whitespace-nowrap shrink-0"
+          >
+            <span class="material-symbols-outlined text-sm">download</span>
+            Export
+          </button>
+        </div>
+      </header>
+      <!-- KPI Grid -->
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-stack-md"
+      >
+        <!-- Total Revenue -->
+        <div
+          class="glass-panel rounded-xl p-4 glow-hover relative overflow-hidden"
+        >
+          <div class="absolute top-0 right-0 p-4 opacity-10">
+            <span class="material-symbols-outlined text-6xl text-primary"
+              >attach_money</span
+            >
+          </div>
+          <h3
+            class="font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-wider"
+          >
+            Total Revenue
+          </h3>
+          <div class="flex items-end justify-between flex-wrap gap-2">
+            <span class="font-headline-md text-headline-md text-primary"
+              >$1,245,890</span
+            >
+            <div
+              class="flex items-center text-tertiary font-data-mono text-data-mono"
+            >
+              <span class="material-symbols-outlined text-sm mr-1"
+                >trending_up</span
+              >
+              14.5%
+            </div>
+          </div>
+        </div>
+        <!-- Orders -->
+        <div
+          class="glass-panel rounded-xl p-4 glow-hover relative overflow-hidden"
+        >
+          <div class="absolute top-0 right-0 p-4 opacity-10">
+            <span class="material-symbols-outlined text-6xl text-primary"
+              >shopping_bag</span
+            >
+          </div>
+          <h3
+            class="font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-wider"
+          >
+            Total Orders
+          </h3>
+          <div class="flex items-end justify-between flex-wrap gap-2">
+            <span class="font-headline-md text-headline-md text-on-surface"
+              >3,456</span
+            >
+            <div
+              class="flex items-center text-tertiary font-data-mono text-data-mono"
+            >
+              <span class="material-symbols-outlined text-sm mr-1"
+                >trending_up</span
+              >
+              8.2%
+            </div>
+          </div>
+        </div>
+        <!-- Average Order Value -->
+        <div
+          class="glass-panel rounded-xl p-4 glow-hover relative overflow-hidden"
+        >
+          <div class="absolute top-0 right-0 p-4 opacity-10">
+            <span class="material-symbols-outlined text-6xl text-primary"
+              >receipt</span
+            >
+          </div>
+          <h3
+            class="font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-wider"
+          >
+            Avg Order Value
+          </h3>
+          <div class="flex items-end justify-between flex-wrap gap-2">
+            <span class="font-headline-md text-headline-md text-on-surface"
+              >$360.50</span
+            >
+            <div
+              class="flex items-center text-error font-data-mono text-data-mono"
+            >
+              <span class="material-symbols-outlined text-sm mr-1"
+                >trending_down</span
+              >
+              2.1%
+            </div>
+          </div>
+        </div>
+        <!-- Active Users -->
+        <div
+          class="glass-panel rounded-xl p-4 glow-hover relative overflow-hidden"
+        >
+          <div class="absolute top-0 right-0 p-4 opacity-10">
+            <span class="material-symbols-outlined text-6xl text-primary"
+              >group</span
+            >
+          </div>
+          <h3
+            class="font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase tracking-wider"
+          >
+            Active Users
+          </h3>
+          <div class="flex items-end justify-between flex-wrap gap-2">
+            <span class="font-headline-md text-headline-md text-on-surface"
+              >12,894</span
+            >
+            <div
+              class="flex items-center text-tertiary font-data-mono text-data-mono"
+            >
+              <span class="material-symbols-outlined text-sm mr-1"
+                >trending_up</span
+              >
+              18.7%
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Main Charts Area -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-stack-md">
+        <!-- Revenue Overview Chart -->
+        <div
+          class="lg:col-span-2 glass-panel rounded-xl p-4 sm:p-6 glow-hover flex flex-col h-80 sm:h-96"
+        >
+          <div
+            class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-6"
+          >
+            <h3 class="font-body-lg text-body-lg font-semibold text-primary">
+              Revenue Overview
+            </h3>
+            <div class="flex gap-2 overflow-x-auto">
+              <button
+                class="px-3 py-1 text-xs font-label-caps bg-surface-variant text-on-surface rounded hover:bg-primary hover:text-on-primary transition-colors shrink-0"
+              >
+                Daily
+              </button>
+              <button
+                class="px-3 py-1 text-xs font-label-caps bg-primary text-on-primary rounded shrink-0"
+              >
+                Weekly
+              </button>
+              <button
+                class="px-3 py-1 text-xs font-label-caps bg-surface-variant text-on-surface rounded hover:bg-primary hover:text-on-primary transition-colors shrink-0"
+              >
+                Monthly
+              </button>
+            </div>
+          </div>
+          <div
+            class="flex-1 bg-surface-container-low/50 rounded-lg border border-outline-variant/30 flex items-center justify-center relative overflow-hidden"
+          >
+            <!-- Placeholder for chart -->
+            <div
+              class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0wLDE1MCBDMTAwLDEwMCAyMDAsMjAwIDMwMCwxNTAgQzQwMCwxMDAgNTAwLDI1MCA2MDAsMTUwIEM3MDAsNTAgODAwLDIwMCA5MDAsMTUwIEMxMDAwLDEwMCAxMTAwLDE1MCAxMjAwLDEwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTVlN2ZmIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=')] bg-cover bg-center"
+            ></div>
+            <span
+              class="font-data-mono text-outline z-10 flex items-center gap-2 text-center px-4"
+            >
+              <span class="material-symbols-outlined">show_chart</span> Chart
+              Visualization Area
+            </span>
+          </div>
+        </div>
+        <!-- Best Selling Products -->
+        <div
+          class="glass-panel rounded-xl p-4 sm:p-6 glow-hover flex flex-col h-80 sm:h-96"
+        >
+          <h3
+            class="font-body-lg text-body-lg font-semibold text-primary mb-4 flex items-center gap-2"
+          >
+            <span class="material-symbols-outlined">star</span> Top Products
+          </h3>
+          <div class="flex-1 overflow-y-auto pr-2">
+            <ul class="space-y-4">
+              <li
+                class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant/30 hover:border-primary/50 transition-colors"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-primary shrink-0"
+                  >
+                    <span class="material-symbols-outlined">memory</span>
+                  </div>
+                  <div>
+                    <p class="font-body-sm font-medium text-on-surface">
+                      Forge RTX 5090
+                    </p>
+                    <p
+                      class="font-data-mono text-[10px] text-on-surface-variant"
+                    >
+                      GPU-X99
+                    </p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-data-mono text-sm text-primary">432 units</p>
+                  <p class="font-data-mono text-[10px] text-tertiary">+$1.2M</p>
+                </div>
+              </li>
+              <li
+                class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant/30 hover:border-primary/50 transition-colors"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-primary shrink-0"
+                  >
+                    <span class="material-symbols-outlined"
+                      >developer_board</span
+                    >
+                  </div>
+                  <div>
+                    <p class="font-body-sm font-medium text-on-surface">
+                      Titan Motherboard Z7
+                    </p>
+                    <p
+                      class="font-data-mono text-[10px] text-on-surface-variant"
+                    >
+                      MB-T700
+                    </p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-data-mono text-sm text-on-surface">
+                    315 units
+                  </p>
+                  <p class="font-data-mono text-[10px] text-tertiary">+$85K</p>
+                </div>
+              </li>
+              <li
+                class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant/30 hover:border-primary/50 transition-colors"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-primary shrink-0"
+                  >
+                    <span class="material-symbols-outlined">hard_drive</span>
+                  </div>
+                  <div>
+                    <p class="font-body-sm font-medium text-on-surface">
+                      Quantum SSD 4TB
+                    </p>
+                    <p
+                      class="font-data-mono text-[10px] text-on-surface-variant"
+                    >
+                      STR-Q4
+                    </p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-data-mono text-sm text-on-surface">
+                    542 units
+                  </p>
+                  <p class="font-data-mono text-[10px] text-tertiary">+$162K</p>
+                </div>
+              </li>
+              <li
+                class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low/50 border border-outline-variant/30 hover:border-primary/50 transition-colors"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-primary shrink-0"
+                  >
+                    <span class="material-symbols-outlined">dns</span>
+                  </div>
+                  <div>
+                    <p class="font-body-sm font-medium text-on-surface">
+                      Aegis Server Rack
+                    </p>
+                    <p
+                      class="font-data-mono text-[10px] text-on-surface-variant"
+                    >
+                      SRV-A1
+                    </p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-data-mono text-sm text-on-surface">89 units</p>
+                  <p class="font-data-mono text-[10px] text-tertiary">+$445K</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Secondary Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Recent Orders Table -->
+        <div
+          class="glass-panel rounded-xl p-4 sm:p-6 glow-hover overflow-hidden flex flex-col"
+        >
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="font-body-lg text-body-lg font-semibold text-primary">
+              Recent Transactions
+            </h3>
+            <a
+              class="text-sm font-body-sm text-secondary hover:text-primary transition-colors flex items-center shrink-0"
+              href="#"
+              >View All
+              <span class="material-symbols-outlined text-sm"
+                >chevron_right</span
+              ></a
+            >
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[480px]">
+              <thead>
+                <tr
+                  class="border-b border-outline-variant text-on-surface-variant font-label-caps text-label-caps uppercase"
+                >
+                  <th class="py-3 px-2">Order ID</th>
+                  <th class="py-3 px-2">Customer</th>
+                  <th class="py-3 px-2">Status</th>
+                  <th class="py-3 px-2 text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="font-data-mono text-data-mono">
+                <tr
+                  class="border-b border-outline-variant/30 table-row-hover transition-colors"
+                >
+                  <td class="py-3 px-2 text-primary">#ORD-0921</td>
+                  <td class="py-3 px-2 text-on-surface">CyberDyne Sys</td>
+                  <td class="py-3 px-2">
+                    <span
+                      class="inline-flex items-center px-2 py-1 rounded bg-tertiary/10 text-tertiary text-[10px] font-bold"
+                    >
+                      COMPLETED
+                    </span>
+                  </td>
+                  <td class="py-3 px-2 text-right">$4,500.00</td>
+                </tr>
+                <tr
+                  class="border-b border-outline-variant/30 table-row-hover transition-colors"
+                >
+                  <td class="py-3 px-2 text-primary">#ORD-0922</td>
+                  <td class="py-3 px-2 text-on-surface">Weyland Corp</td>
+                  <td class="py-3 px-2">
+                    <span
+                      class="inline-flex items-center px-2 py-1 rounded bg-primary/10 text-primary text-[10px] font-bold"
+                    >
+                      PROCESSING
+                    </span>
+                  </td>
+                  <td class="py-3 px-2 text-right">$12,850.50</td>
+                </tr>
+                <tr
+                  class="border-b border-outline-variant/30 table-row-hover transition-colors"
+                >
+                  <td class="py-3 px-2 text-primary">#ORD-0923</td>
+                  <td class="py-3 px-2 text-on-surface">Stark Ind.</td>
+                  <td class="py-3 px-2">
+                    <span
+                      class="inline-flex items-center px-2 py-1 rounded bg-error/10 text-error text-[10px] font-bold"
+                    >
+                      FAILED
+                    </span>
+                  </td>
+                  <td class="py-3 px-2 text-right">$850.00</td>
+                </tr>
+                <tr class="table-row-hover transition-colors">
+                  <td class="py-3 px-2 text-primary">#ORD-0924</td>
+                  <td class="py-3 px-2 text-on-surface">Tyrell Corp</td>
+                  <td class="py-3 px-2">
+                    <span
+                      class="inline-flex items-center px-2 py-1 rounded bg-tertiary/10 text-tertiary text-[10px] font-bold"
+                    >
+                      COMPLETED
+                    </span>
+                  </td>
+                  <td class="py-3 px-2 text-right">$32,000.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Inventory Summary Widget -->
+        <div class="glass-panel rounded-xl p-4 sm:p-6 glow-hover">
+          <h3
+            class="font-body-lg text-body-lg font-semibold text-primary mb-4 flex items-center gap-2"
+          >
+            <span class="material-symbols-outlined">inventory_2</span> Inventory
+            Status
+          </h3>
+          <div class="space-y-6">
+            <!-- Stock Level -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-body-sm text-on-surface-variant"
+                  >Overall Stock Capacity</span
+                >
+                <span class="font-data-mono text-sm text-on-surface">78%</span>
+              </div>
+              <div
+                class="w-full bg-surface-variant rounded-full h-2 overflow-hidden"
+              >
+                <div
+                  class="bg-primary h-2 rounded-full"
+                  style="width: 78%"
+                ></div>
+              </div>
+            </div>
+            <!-- Alerts -->
+            <div
+              class="bg-error-container/20 border border-error/30 rounded-lg p-4"
+            >
+              <h4
+                class="font-label-caps text-label-caps text-error mb-2 flex items-center gap-1"
+              >
+                <span class="material-symbols-outlined text-sm">warning</span>
+                Low Stock Alerts
+              </h4>
+              <ul class="font-data-mono text-xs space-y-2 text-on-surface">
+                <li class="flex justify-between gap-2">
+                  <span>Forge RTX 5090 (GPU-X99)</span>
+                  <span class="text-error shrink-0">12 units left</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span>Quantum RAM 64GB (MEM-Q64)</span>
+                  <span class="text-error shrink-0">5 units left</span>
+                </li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div
+                class="bg-surface-container-low rounded-lg p-3 text-center border border-outline-variant/30"
+              >
+                <span class="block font-headline-md text-primary mb-1"
+                  >1,402</span
+                >
+                <span
+                  class="font-label-caps text-[10px] text-on-surface-variant uppercase"
+                  >Total SKUs</span
+                >
+              </div>
+              <div
+                class="bg-surface-container-low rounded-lg p-3 text-center border border-outline-variant/30"
+              >
+                <span class="block font-headline-md text-tertiary mb-1"
+                  >94%</span
+                >
+                <span
+                  class="font-label-caps text-[10px] text-on-surface-variant uppercase"
+                  >Fulfillment Rate</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      // Mobile sidebar toggle
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+
+      function toggleSidebar(open) {
+        if (open) {
+          sidebar.classList.remove("-translate-x-full");
+          backdrop.classList.remove("hidden");
+          document.body.classList.add("menu-open");
+        } else {
+          sidebar.classList.add("-translate-x-full");
+          backdrop.classList.add("hidden");
+          document.body.classList.remove("menu-open");
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 768) {
+          backdrop.classList.add("hidden");
+          document.body.classList.remove("menu-open");
+        }
+      });
+    </script>
+  </body>
+</html>

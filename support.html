@@ -1,0 +1,691 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ByteForge - Secure Checkout</title>
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-family: "Material Symbols Outlined";
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Custom Keyframes for specific pulsating effects not covered by basic utility */
+      @keyframes subtle-pulse-glow {
+        0%,
+        100% {
+          box-shadow: 0 0 15px rgba(0, 222, 118, 0.2);
+          border-color: rgba(0, 222, 118, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 25px rgba(0, 222, 118, 0.5);
+          border-color: rgba(0, 222, 118, 0.8);
+        }
+      }
+      .animate-subtle-pulse-glow {
+        animation: subtle-pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+
+      /* Scanline button effect */
+      .scanline-overlay::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent 50%,
+          rgba(255, 255, 255, 0.05) 51%
+        );
+        background-size: 100% 4px;
+        pointer-events: none;
+      }
+
+      /* Micro-glow card hover */
+      .card-micro-glow {
+        transition: all 0.3s ease;
+      }
+      .card-micro-glow:hover {
+        border-color: #a5e7ff; /* primary */
+        box-shadow: 0 0 15px rgba(165, 231, 255, 0.1);
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#dee2ec",
+              "tertiary-container": "#00de76",
+              "on-secondary-container": "#8ed4eb",
+              "on-surface-variant": "#bbc9cf",
+              "surface-tint": "#47d6ff",
+              "on-secondary-fixed": "#001f27",
+              "secondary-fixed-dim": "#8bd1e8",
+              "outline-variant": "#3c494e",
+              "on-error": "#690005",
+              "inverse-primary": "#00677f",
+              "on-error-container": "#ffdad6",
+              "on-secondary": "#003642",
+              "on-tertiary-fixed": "#00210c",
+              "on-tertiary": "#003919",
+              "on-primary-container": "#00566a",
+              "error-container": "#93000a",
+              primary: "#a5e7ff",
+              "surface-dim": "#0f141b",
+              background: "#0f141b",
+              "primary-fixed": "#b6ebff",
+              "on-primary": "#003543",
+              "tertiary-fixed": "#60ff99",
+              "on-tertiary-container": "#005c2d",
+              "surface-variant": "#30353d",
+              "secondary-fixed": "#b2ebff",
+              "surface-container-highest": "#30353d",
+              error: "#ffb4ab",
+              "on-background": "#dee2ec",
+              "tertiary-fixed-dim": "#00e479",
+              "surface-container-lowest": "#090f15",
+              "on-secondary-fixed-variant": "#004e5f",
+              "primary-container": "#00d2ff",
+              tertiary: "#00fe87",
+              "on-surface": "#dee2ec",
+              "surface-container": "#1b2027",
+              "on-primary-fixed": "#001f28",
+              "surface-container-low": "#171c23",
+              "inverse-on-surface": "#2c3138",
+              "secondary-container": "#005d71",
+              "primary-fixed-dim": "#47d6ff",
+              surface: "#0f141b",
+              "on-primary-fixed-variant": "#004e60",
+              "on-tertiary-fixed-variant": "#005228",
+              "surface-container-high": "#252a32",
+              "surface-bright": "#343941",
+              outline: "#859399",
+              secondary: "#8bd1e8",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              gutter: "24px",
+              unit: "4px",
+              "container-max": "1440px",
+              "stack-xs": "8px",
+              "margin-desktop": "48px",
+              "margin-mobile": "16px",
+              "stack-md": "24px",
+              "stack-xl": "64px",
+            },
+            fontFamily: {
+              "body-lg": ["Inter"],
+              "display-lg-mobile": ["Space Grotesk"],
+              "headline-md": ["Space Grotesk"],
+              "body-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "data-mono": ["JetBrains Mono"],
+              "display-lg": ["Space Grotesk"],
+              "label-caps": ["Space Grotesk"],
+            },
+            fontSize: {
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "display-lg-mobile": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "700" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "data-mono": [
+                "13px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-background text-on-surface min-h-screen selection:bg-primary selection:text-on-primary"
+  >
+    <!-- TopNavBar (Shared Component) -->
+    <nav
+      class="fixed top-0 w-full z-50 border-b border-outline-variant/20 shadow-[0_0_15px_rgba(71,214,255,0.1)] bg-surface/80 backdrop-blur-xl"
+    >
+      <div
+        class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto"
+      >
+        <div class="flex items-center gap-stack-md">
+          <a
+            class="font-display-lg text-display-lg text-primary tracking-tighter"
+            href="#"
+            >ByteForge</a
+          >
+        </div>
+        <!-- Navigation Links (Hidden on Mobile, inactive for checkout flow to keep focus) -->
+        <div
+          class="hidden md:flex items-center gap-stack-md font-body-md text-body-md"
+        >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-3 py-2 rounded-DEFAULT active:scale-95 duration-200"
+            href="./index.html"
+            >Hardware</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-3 py-2 rounded-DEFAULT active:scale-95 duration-200"
+            href="./systems.html"
+            >Systems</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-3 py-2 rounded-DEFAULT active:scale-95 duration-200"
+            href="./deal.html"
+            >Deals</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-3 py-2 rounded-DEFAULT active:scale-95 duration-200"
+            href="./support.html"
+            >Support</a
+          >
+        </div>
+        <div class="flex items-center gap-stack-md text-primary">
+          <!-- Search on right requested by JSON, but typical transactional flows suppress it. Including minimalist icon to satisfy JSON keys -->
+          <button
+            class="hover:bg-primary/10 transition-all duration-300 p-2 rounded-full active:scale-95 duration-200 hidden md:block"
+          >
+            <span class="material-symbols-outlined">search</span>
+          </button>
+          <button
+            class="hover:bg-primary/10 transition-all duration-300 p-2 rounded-full active:scale-95 duration-200"
+          >
+            <span class="material-symbols-outlined">shopping_cart</span>
+          </button>
+          <button
+            onclick="window.location.href = 'login.html'"
+            class="hover:bg-primary/10 transition-all duration-300 p-2 rounded-full active:scale-95 duration-200"
+          >
+            <span class="material-symbols-outlined">account_circle</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <!-- Main Checkout Container -->
+    <main
+      class="max-w-container-max mx-auto px-gutter pt-32 pb-stack-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter"
+    >
+      <!-- Left Column: Checkout Steps (Col 1-7) -->
+      <div class="lg:col-span-7 flex flex-col gap-stack-md">
+        <!-- Header -->
+        <div
+          class="flex items-center gap-stack-xs border-b border-outline-variant/30 pb-4"
+        >
+          <span
+            class="material-symbols-outlined text-primary text-[32px]"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >lock</span
+          >
+          <h1 class="font-display-lg text-display-lg text-on-surface">
+            Secure Checkout
+          </h1>
+        </div>
+        <!-- 1. Shipping Address -->
+        <section
+          class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 card-micro-glow"
+        >
+          <div class="flex items-center gap-2 mb-6">
+            <div
+              class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center border border-primary text-primary font-data-mono text-xs"
+            >
+              1
+            </div>
+            <h2 class="font-headline-md text-headline-md text-on-surface">
+              Shipping Detail
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <!-- Selected Address Card -->
+            <label class="cursor-pointer">
+              <input
+                checked=""
+                class="peer sr-only"
+                name="address"
+                type="radio"
+              />
+              <div
+                class="p-4 rounded-lg border border-primary bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-colors"
+              >
+                <div class="flex justify-between items-start mb-2">
+                  <span
+                    class="font-label-caps text-label-caps text-primary tracking-widest"
+                    >PRIMARY</span
+                  >
+                  <span class="material-symbols-outlined text-primary text-sm"
+                    >check_circle</span
+                  >
+                </div>
+                <p
+                  class="font-body-md text-body-md text-on-surface font-semibold"
+                >
+                  Alex Vance
+                </p>
+                <p
+                  class="font-body-sm text-body-sm text-on-surface-variant mt-1"
+                >
+                  Block C, Sector 4, Neo-Reykjavik<br />Tech District, 90210
+                </p>
+              </div>
+            </label>
+            <!-- Add New Address -->
+            <label class="cursor-pointer">
+              <input class="peer sr-only" name="address" type="radio" />
+              <div
+                class="h-full flex flex-col items-center justify-center p-4 rounded-lg border border-dashed border-outline-variant hover:border-primary/50 hover:bg-surface-variant/30 transition-colors text-on-surface-variant hover:text-primary"
+              >
+                <span class="material-symbols-outlined mb-2">add</span>
+                <span class="font-body-sm text-body-sm font-semibold"
+                  >New Address</span
+                >
+              </div>
+            </label>
+          </div>
+        </section>
+        <!-- 2. Shipping Method -->
+        <section
+          class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 card-micro-glow"
+        >
+          <div class="flex items-center gap-2 mb-6">
+            <div
+              class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center border border-primary text-primary font-data-mono text-xs"
+            >
+              2
+            </div>
+            <h2 class="font-headline-md text-headline-md text-on-surface">
+              Shipping Method
+            </h2>
+          </div>
+          <div class="flex flex-col gap-3">
+            <label
+              class="flex items-center justify-between p-4 rounded-lg border border-outline-variant bg-background cursor-pointer hover:border-primary/50 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5"
+            >
+              <div class="flex items-center gap-4">
+                <input
+                  checked=""
+                  class="form-radio text-primary bg-surface-dim border-outline-variant focus:ring-primary focus:ring-offset-background"
+                  name="shipping"
+                  type="radio"
+                />
+                <div>
+                  <p
+                    class="font-body-md text-body-md text-on-surface font-semibold"
+                  >
+                    Quantum Express Delivery
+                  </p>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Guaranteed within 24 hours.
+                  </p>
+                </div>
+              </div>
+              <span class="font-data-mono text-data-mono text-primary"
+                >$15.00</span
+              >
+            </label>
+            <label
+              class="flex items-center justify-between p-4 rounded-lg border border-outline-variant bg-background cursor-pointer hover:border-primary/50 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5"
+            >
+              <div class="flex items-center gap-4">
+                <input
+                  class="form-radio text-primary bg-surface-dim border-outline-variant focus:ring-primary focus:ring-offset-background"
+                  name="shipping"
+                  type="radio"
+                />
+                <div>
+                  <p
+                    class="font-body-md text-body-md text-on-surface font-semibold"
+                  >
+                    Standard Ground
+                  </p>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">
+                    3-5 business days.
+                  </p>
+                </div>
+              </div>
+              <span
+                class="font-data-mono text-data-mono text-on-surface-variant"
+                >Free</span
+              >
+            </label>
+          </div>
+        </section>
+        <!-- 3. Payment Method (KHQR Focused) -->
+        <section
+          class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 card-micro-glow"
+        >
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+              <div
+                class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center border border-primary text-primary font-data-mono text-xs"
+              >
+                3
+              </div>
+              <h2 class="font-headline-md text-headline-md text-on-surface">
+                Payment
+              </h2>
+            </div>
+            <div class="flex items-center gap-2 text-tertiary">
+              <span
+                class="material-symbols-outlined"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >shield</span
+              >
+              <span class="font-body-sm text-body-sm font-semibold"
+                >End-to-End Encrypted</span
+              >
+            </div>
+          </div>
+          <!-- Payment Tabs (Decorative for this scope, forcing KHQR active) -->
+          <div class="flex gap-2 mb-6 border-b border-outline-variant/30 pb-4">
+            <button
+              class="px-4 py-2 font-body-sm text-body-sm font-semibold rounded-t-lg border-b-2 border-primary text-primary bg-primary/5"
+            >
+              KHQR
+            </button>
+            <button
+              class="px-4 py-2 font-body-sm text-body-sm font-semibold rounded-t-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-colors"
+            >
+              Credit Card
+            </button>
+            <button
+              class="px-4 py-2 font-body-sm text-body-sm font-semibold rounded-t-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-colors"
+            >
+              Crypto
+            </button>
+          </div>
+          <!-- KHQR Payment Display Container -->
+          <div
+            class="flex flex-col items-center justify-center py-8 px-4 bg-background border border-outline-variant/20 rounded-lg relative overflow-hidden"
+          >
+            <!-- Luminous background element behind QR -->
+            <div
+              class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none"
+            ></div>
+            <div class="z-10 text-center mb-6">
+              <h3
+                class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-2"
+              >
+                Scan to Pay
+              </h3>
+              <p
+                class="font-body-sm text-body-sm text-on-surface-variant max-w-sm mx-auto"
+              >
+                Open your mobile banking app and scan the KHQR code below to
+                complete your transaction securely.
+              </p>
+            </div>
+            <!-- Large QR Code Box with animated borders -->
+            <div
+              class="relative p-4 rounded-xl bg-surface-container border border-outline-variant shadow-lg z-10 mb-8"
+            >
+              <div
+                class="absolute inset-0 border-2 border-primary/30 rounded-xl pointer-events-none"
+              ></div>
+              <!-- Corner brackets for tech feel -->
+              <div
+                class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary rounded-tl-xl pointer-events-none"
+              ></div>
+              <div
+                class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary rounded-tr-xl pointer-events-none"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary rounded-bl-xl pointer-events-none"
+              ></div>
+              <div
+                class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary rounded-br-xl pointer-events-none"
+              ></div>
+              <!-- Image Placeholder for QR -->
+              <div
+                class="w-64 h-64 bg-surface-bright rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  class="object-cover w-full h-full opacity-90 mix-blend-screen"
+                  data-alt="A stylized, high-tech QR code displayed on a glowing digital terminal screen. The QR code is sharp and crisp, glowing in a vibrant cyan 'Primary' color against a deep black 'Level 0' background. The screen features subtle scanline textures and glassmorphism edges, reflecting a secure, enterprise-grade payment portal in a dark gamer-tech aesthetic. Cinematic lighting, macro shot."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfyHnPix5VeIQxgfqPw9S9wNKariHj-amEteD6JgHdZEPqJ-euUQn-ze4YvuygGPrUNw_YttzVcbJyYPmocmxYmINpLoZvDY1E-Rl2jA7LCge8yldBeKQsNwM9wox_DCcpKLxCs0ahvaZgOYX0wQ60L4mKaaF32voixK1wASCq3EdLk94vYGCLF9zC54kuFnguZviloq9zvU1jM9GeUbmVL2NDTrgtMvf1bc_sg3P_geXdq3FlbKsvrw"
+                />
+              </div>
+            </div>
+            <!-- Pulsating Timer -->
+            <div class="z-10 flex flex-col items-center gap-2">
+              <span
+                class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+                >Time Remaining</span
+              >
+              <div
+                class="font-data-mono text-[32px] leading-tight text-tertiary font-bold px-6 py-3 rounded-lg border-2 border-tertiary/50 bg-tertiary/10 animate-subtle-pulse-glow"
+                id="khqr-timer"
+              >
+                15:00
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- Right Column: Order Summary (Col 8-12) -->
+      <div class="lg:col-span-5 relative">
+        <div
+          class="sticky top-28 bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 shadow-xl card-micro-glow"
+        >
+          <h2
+            class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant/30 pb-4"
+          >
+            Order Summary
+          </h2>
+          <!-- Item List -->
+          <div class="flex flex-col gap-4 mb-6">
+            <!-- Item 1 -->
+            <div class="flex gap-4 items-center">
+              <div
+                class="w-16 h-16 rounded-lg bg-background border border-outline-variant/50 overflow-hidden flex-shrink-0"
+              >
+                <img
+                  class="object-cover w-full h-full opacity-80"
+                  data-alt="A sleek, high-end PC graphics card floating in a dark, precision-engineered environment. The card features aggressive geometric cooling fins and customizable RGB lighting currently glowing in a cool cyan 'Primary' color. The aesthetic is modern corporate fused with gamer-tech, set against a deep obsidian background with subtle translucent glassmorphism effects and soft luminous layering. 8k resolution, photorealistic."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP_MyiazfZbVJUng9W4GlXEPmzMa5qWYlo2dykDtyfgUIxRRZz3CC9zi1m7o_2ge0lF2G7V6J7usxcpgBZHI4dWVUH1kR03rQTR4fNSCSykPI_JW5TtVAWy1zQP8boVAC6yYHKUNoJRDZmgjFMIdURLqBqtkqwFBUAjx4TnReW0Wm97S4jV9cOdwQKAwq7XN9JsUCFAkGrvjwh4uYKBS2sPJ_4B42dgJ0DiMIJb0Z1IZflMzUDEgiFQA"
+                />
+              </div>
+              <div class="flex-grow">
+                <p
+                  class="font-body-sm text-body-sm font-semibold text-on-surface line-clamp-2"
+                >
+                  NVIDIA RTX 4090 Founders Edition
+                </p>
+                <p
+                  class="font-label-caps text-label-caps text-on-surface-variant mt-1"
+                >
+                  QTY: 1
+                </p>
+              </div>
+              <span
+                class="font-data-mono text-data-mono font-medium text-on-surface whitespace-nowrap"
+                >$1,599.00</span
+              >
+            </div>
+            <!-- Item 2 -->
+            <div class="flex gap-4 items-center">
+              <div
+                class="w-16 h-16 rounded-lg bg-background border border-outline-variant/50 overflow-hidden flex-shrink-0"
+              >
+                <img
+                  class="object-cover w-full h-full opacity-80"
+                  data-alt="A premium gaming motherboard displayed in a dark, high-tech studio setting. The board showcases intricate circuitry, reinforced metallic armor, and subtle neon accents. The lighting is moody, highlighting the deep obsidian surfaces and contrasting with bright, data-rich glowing elements. The overall vibe is precision-engineered luxury, fitting for a top-tier hardware brand. High detail, technical rendering."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvY3ByvJIB-8DjlASElaxJNuje714yvXDjnSKheBpkCgUee2EFoHUEBVwDOjtTdIPWAaPNnTtub4fx0FxrLn-HQySQXgpepmzSDoeGKKJIhKmfNjA0tner9mI60hgt-AwfLDzRGXrNONCrMBhM2yiy9cOcjXP7a3Xlo1tM_lNaq_HZ1In-qeKfjDC4Qhd2oTP9cmr-I5cPHOlsGKRmXLMkWcjB78neHlraUYadsybcUUdeTxwATExq6w"
+                />
+              </div>
+              <div class="flex-grow">
+                <p
+                  class="font-body-sm text-body-sm font-semibold text-on-surface line-clamp-2"
+                >
+                  ROG Maximus Z790 Dark Hero
+                </p>
+                <p
+                  class="font-label-caps text-label-caps text-on-surface-variant mt-1"
+                >
+                  QTY: 1
+                </p>
+              </div>
+              <span
+                class="font-data-mono text-data-mono font-medium text-on-surface whitespace-nowrap"
+                >$699.99</span
+              >
+            </div>
+          </div>
+          <!-- Totals -->
+          <div
+            class="border-t border-outline-variant/30 pt-4 space-y-3 font-body-sm text-body-sm"
+          >
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Subtotal</span>
+              <span class="font-data-mono text-data-mono">$2,298.99</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Shipping (Quantum Express)</span>
+              <span class="font-data-mono text-data-mono">$15.00</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Taxes & Fees</span>
+              <span class="font-data-mono text-data-mono">$195.42</span>
+            </div>
+            <div
+              class="flex justify-between items-end pt-4 border-t border-outline-variant/30"
+            >
+              <span class="font-headline-md text-headline-md text-on-surface"
+                >Total</span
+              >
+              <span
+                class="font-display-lg-mobile text-display-lg-mobile text-primary font-bold tracking-tight"
+                >$2,509.41</span
+              >
+            </div>
+          </div>
+          <!-- Verification Status Box -->
+          <div
+            class="mt-8 p-4 rounded-lg bg-surface border border-outline-variant/30 flex items-start gap-3"
+          >
+            <span
+              class="material-symbols-outlined text-tertiary shrink-0 mt-0.5"
+              >verified_user</span
+            >
+            <div>
+              <p
+                class="font-body-sm text-body-sm text-on-surface font-semibold mb-1"
+              >
+                Secure Transaction Area
+              </p>
+              <p
+                class="font-body-sm text-body-sm text-on-surface-variant text-[12px] leading-tight"
+              >
+                Your payment is being processed in a highly secure environment.
+                ByteForge utilizes military-grade encryption to protect your
+                financial data.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Interactive Script for Countdown -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const timerElement = document.getElementById("khqr-timer");
+        let time = 15 * 60; // 15 minutes in seconds
+
+        const updateTimer = () => {
+          let minutes = Math.floor(time / 60);
+          let seconds = time % 60;
+
+          minutes = minutes < 10 ? "0" + minutes : minutes;
+          seconds = seconds < 10 ? "0" + seconds : seconds;
+
+          if (timerElement) {
+            timerElement.textContent = `${minutes}:${seconds}`;
+
+            // Add intensity class when time is running out (< 3 mins)
+            if (time < 180 && !timerElement.classList.contains("text-error")) {
+              timerElement.classList.remove(
+                "text-tertiary",
+                "border-tertiary/50",
+                "bg-tertiary/10",
+                "animate-subtle-pulse-glow",
+              );
+              timerElement.classList.add(
+                "text-error",
+                "border-error/50",
+                "bg-error/10",
+                "animate-pulse",
+              );
+            }
+          }
+
+          if (time > 0) {
+            time--;
+          } else {
+            clearInterval(interval);
+            timerElement.textContent = "EXPIRED";
+          }
+        };
+
+        updateTimer(); // Initial call
+        const interval = setInterval(updateTimer, 1000);
+      });
+    </script>
+  </body>
+</html>

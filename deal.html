@@ -1,0 +1,533 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Forge Command | RTX 4090 Flagship GPU</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#dee2ec",
+              "tertiary-container": "#00de76",
+              "on-secondary-container": "#8ed4eb",
+              "on-surface-variant": "#bbc9cf",
+              "surface-tint": "#47d6ff",
+              "on-secondary-fixed": "#001f27",
+              "secondary-fixed-dim": "#8bd1e8",
+              "outline-variant": "#3c494e",
+              "on-error": "#690005",
+              "inverse-primary": "#00677f",
+              "on-error-container": "#ffdad6",
+              "on-secondary": "#003642",
+              "on-tertiary-fixed": "#00210c",
+              "on-tertiary": "#003919",
+              "on-primary-container": "#00566a",
+              "error-container": "#93000a",
+              primary: "#a5e7ff",
+              "surface-dim": "#0f141b",
+              background: "#0f141b",
+              "primary-fixed": "#b6ebff",
+              "on-primary": "#003543",
+              "tertiary-fixed": "#60ff99",
+              "on-tertiary-container": "#005c2d",
+              "surface-variant": "#30353d",
+              "secondary-fixed": "#b2ebff",
+              "surface-container-highest": "#30353d",
+              error: "#ffb4ab",
+              "on-background": "#dee2ec",
+              "tertiary-fixed-dim": "#00e479",
+              "surface-container-lowest": "#090f15",
+              "on-secondary-fixed-variant": "#004e5f",
+              "primary-container": "#00d2ff",
+              tertiary: "#00fe87",
+              "on-surface": "#dee2ec",
+              "surface-container": "#1b2027",
+              "on-primary-fixed": "#001f28",
+              "surface-container-low": "#171c23",
+              "inverse-on-surface": "#2c3138",
+              "secondary-container": "#005d71",
+              "primary-fixed-dim": "#47d6ff",
+              surface: "#0f141b",
+              "on-primary-fixed-variant": "#004e60",
+              "on-tertiary-fixed-variant": "#005228",
+              "surface-container-high": "#252a32",
+              "surface-bright": "#343941",
+              outline: "#859399",
+              secondary: "#8bd1e8",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              gutter: "24px",
+              unit: "4px",
+              "container-max": "1440px",
+              "stack-xs": "8px",
+              "margin-desktop": "48px",
+              "margin-mobile": "16px",
+              "stack-md": "24px",
+              "stack-xl": "64px",
+            },
+            fontFamily: {
+              "body-lg": ["Inter"],
+              "display-lg-mobile": ["Space Grotesk"],
+              "headline-md": ["Space Grotesk"],
+              "body-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "data-mono": ["JetBrains Mono"],
+              "display-lg": ["Space Grotesk"],
+              "label-caps": ["Space Grotesk"],
+            },
+            fontSize: {
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "display-lg-mobile": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "700" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "data-mono": [
+                "13px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "500",
+                },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .luminous-layer-0 {
+        background-color: #0a0b10;
+      }
+      .luminous-layer-1 {
+        background-color: #161b22;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .luminous-layer-2 {
+        backdrop-filter: blur(20px);
+        background-color: rgba(22, 27, 34, 0.8);
+        box-shadow: inset 0 0 10px rgba(71, 214, 255, 0.1);
+      }
+      .active-glow:hover {
+        box-shadow: 0 0 15px 2px rgba(165, 231, 255, 0.2);
+        border-color: #a5e7ff;
+      }
+      .scanline-btn {
+        position: relative;
+        overflow: hidden;
+      }
+      .scanline-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.1) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        background-size: 100% 4px;
+        pointer-events: none;
+        opacity: 0.3;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-surface font-body-md min-h-screen pt-24 pb-32 luminous-layer-0 overflow-x-hidden"
+  >
+    <!-- TopNavBar (Shared Component) -->
+    <nav
+      class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_0_15px_rgba(71,214,255,0.1)]"
+    >
+      <div
+        class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto"
+      >
+        <div class="flex items-center gap-8">
+          <span
+            class="font-display-lg text-display-lg text-primary tracking-tighter"
+            style="font-size: 32px; line-height: 1"
+            >ByteForge</span
+          >
+          <div class="hidden md:flex gap-6">
+            <a
+              class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 active:scale-95 duration-200"
+              href="./index.html"
+              >Hardware</a
+            >
+            <a
+              class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 rounded-DEFAULT active:scale-95 duration-200"
+              href="./systems.html"
+              >Systems</a
+            >
+            <a
+              class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 rounded-DEFAULT active:scale-95 duration-200"
+              href="./deal.html"
+              >Deals</a
+            >
+            <a
+              class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/10 transition-all duration-300 px-2 rounded-DEFAULT active:scale-95 duration-200"
+              href="./support.html"
+              >Support</a
+            >
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative hidden sm:block">
+            <input
+              class="bg-surface-container-low border border-outline-variant text-on-surface rounded-full py-1.5 px-4 pl-10 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-all"
+              placeholder="Search Hardware..."
+              type="text"
+            />
+            <span
+              class="material-symbols-outlined absolute left-3 top-1.5 text-outline text-sm"
+              >search</span
+            >
+          </div>
+          <button
+            onclick="window.location.href = 'login.html'"
+            class="p-2 text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200"
+          >
+            <span class="material-symbols-outlined">shopping_cart</span>
+          </button>
+          <button
+            onclick="window.location.href = 'login.html'"
+            class="p-2 text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-200"
+          >
+            <span class="material-symbols-outlined">account_circle</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="max-w-container-max mx-auto px-gutter py-stack-md">
+      <!-- Breadcrumbs & Status -->
+      <div class="flex justify-between items-center mb-stack-xs">
+        <div
+          class="flex items-center gap-2 text-on-surface-variant font-data-mono text-data-mono"
+        >
+          <a class="hover:text-primary" href="#">Hardware</a>
+          <span class="material-symbols-outlined text-[14px]"
+            >chevron_right</span
+          >
+          <a class="hover:text-primary" href="#">GPUs</a>
+          <span class="material-symbols-outlined text-[14px]"
+            >chevron_right</span
+          >
+          <span class="text-primary">NVIDIA</span>
+        </div>
+        <div
+          class="flex items-center gap-2 bg-tertiary-container/10 px-3 py-1 rounded-DEFAULT border border-tertiary/20"
+        >
+          <span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+          <span class="font-data-mono text-data-mono text-tertiary"
+            >IN STOCK - SHIPS TODAY</span
+          >
+        </div>
+      </div>
+      <!-- Product Hero Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-xl">
+        <!-- Gallery (Bento Layout) -->
+        <div class="lg:col-span-7 grid grid-cols-4 gap-unit">
+          <div
+            class="col-span-4 aspect-video bg-surface-container-low rounded-xl luminous-layer-1 overflow-hidden relative group cursor-crosshair"
+          >
+            <img
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+              data-alt="High quality studio shot of a flagship RTX 4090 graphics card. Dramatic neon lighting highlights the metallic shroud, massive heatsink fins, and triple cooling fans. Deep black background creates a high-tech, precision-engineered luxury aesthetic typical of high-end PC hardware marketing. Intricate details visible."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWKPaOmU8x0fX7PO2Ae1VTI4NBq7evxrt2JQUSklqQLaXQRRqR55XhjaN7LAUoRi6KJpO3h2mFNDcYPGS9R0GWW83LeB4FlaE-s0z43EKNdMbqndzLMM_sOtnLX6m-Ev21NVE4ShbKsyUAEVLJLQenguzFDBst1blm7MHneQA4VvFVd6NDI--2LZXCQ_XOUZrgQvpnHA53w55FP4WLcpicIIQpG7vn6pJ-w4rvM8Ou1kXY_ukDqSQPmQ"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent pointer-events-none"
+            ></div>
+          </div>
+          <div
+            class="col-span-1 aspect-square bg-surface-container-low rounded-lg luminous-layer-1 overflow-hidden hover:border-primary transition-colors cursor-pointer active-glow"
+          >
+            <img
+              class="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity"
+              data-alt="Close up shot of the heat pipes and precision milled aluminum heatsink of an RTX 4090 GPU. Macro lens, sharp focus on the metallic textures. Dramatic moody lighting with subtle cyan accents reflecting off the metal. High-end gamer tech vibe."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiQVV8bj_WetQunrq3D4d0lfLJJO88HvBztosVZSpmouuk5gWtpyIhy63Co562iGOpZ6b2MP92svOw85dbrNGsg_WZ5OjE89_YRqyHrFl6Wm4mnK0xlxpEJWHBn9TFxaWm8SPXN3TB9qbppHs5j8d4kMGikur84qwBh3AsXzrRWEstU7Kl4DJD9bNVZ1AuVfeVHVFfuUboMpYAhlfysVqiXiQx-GxqlNia3vVz4LSSM7qlwkRpla8_Iw"
+            />
+          </div>
+          <div
+            class="col-span-1 aspect-square bg-surface-container-low rounded-lg luminous-layer-1 overflow-hidden hover:border-primary transition-colors cursor-pointer active-glow"
+          >
+            <img
+              class="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity"
+              data-alt="Detail shot of the power connector and I/O bracket of an RTX 4090. Highlighting the robust build quality and technical precision. Dark obsidian background with rim lighting on the brushed metal surfaces."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoc-0xZqFT4JRsnZdhiCnAvjjdqWLZ18ojUTwf4noEVdGHdtACOxAcUw6G9dUnNkFJsvqhsh3WVUPZE80AZr5JEdvg1Uel_9WLK5kKQZD-nxjeLr_JoSGmZ0D4u2gqeNHFGhq5szFZdSS7Jgw_JdY00ZmPTeKUbQqOibnu9AYbrPoxf6TUPoyNlKmK5EkdYS95WwQBcmJSjUzOmZmBfkL5Egmnc64dPztxHYRIwndam2NphNG1K7EbsQ"
+            />
+          </div>
+          <div
+            class="col-span-1 aspect-square bg-surface-container-low rounded-lg luminous-layer-1 overflow-hidden hover:border-primary transition-colors cursor-pointer active-glow"
+          >
+            <img
+              class="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity"
+              data-alt="Angle shot showing the RGB lighting elements of the RTX 4090 glowing against a dark background. The lighting is subtle but powerful, reflecting a premium gaming aesthetic. Luminous layering effect."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk5T4BifHNAHudwQYJZKz2Y4Kwi3InN_2j_IK-96Ozd5UQr_tqaJGLcroVsfFlFOzaimpWZVO0NshHeNpe4edwgISft7Ip44IDamifIycbss-tQgsBIKfgOUV5rwf-v8RsJusdlRR1gW7OR1bBBSerhsrt19M95x5chvwvagJP5FOWqbsbneAp2tiMNPLCoMiF4sFiWNKAfPR1T1aQ-Qh55xlXB9SBijl1zPcKZXBp6_McQRHFWIxxVA"
+            />
+          </div>
+          <div
+            class="col-span-1 aspect-square bg-surface-container-low rounded-lg luminous-layer-1 overflow-hidden hover:border-primary transition-colors cursor-pointer flex items-center justify-center relative active-glow"
+          >
+            <img
+              class="w-full h-full object-cover opacity-50"
+              data-alt="Exploded view diagram or lifestyle shot of the RTX 4090 installed in a high-end motherboard. Dark moody lighting, showcasing the sheer scale and dominance of the hardware in a system."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIDgXJo-3YsGAdPR8-TQof8khkIZkICDoz6qE-Oe3KbO9T5jArf9niwupX5PpxpuaQSGlZmWPwzCGZRBgXy6ANDJF-x2LaprLXdoH2Ht-7wk6a_jtOQDPZA5LXiqMUss_30fc7k1YeVdL7ln42VK6CNmLvaHCkNg2OKvNivvCFUiuo9zPdfquFBEM-PLIYdW3GLkfbtn9s3C0YZ48GpLDRgCZf7lj6Y_rbuzgCysPVORTVj9OHC07T_g"
+            />
+            <span
+              class="absolute material-symbols-outlined text-primary text-3xl"
+              >play_circle</span
+            >
+          </div>
+        </div>
+        <!-- Product Details -->
+        <div class="lg:col-span-5 flex flex-col justify-center">
+          <h1 class="font-display-lg text-display-lg text-on-surface mb-2">
+            BF-Titan RTX 4090 OC
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+            24GB GDDR6X, 384-bit, 21 Gbps, PCIe 4.0, DLSS 3. The absolute
+            pinnacle of rendering power and compute precision.
+          </p>
+          <div class="flex items-end gap-4 mb-stack-md">
+            <span
+              class="font-display-lg text-[40px] leading-tight text-primary font-bold"
+              >$1,999.00</span
+            >
+            <span class="font-body-md text-on-surface-variant line-through pb-1"
+              >$2,199.00</span
+            >
+            <div
+              class="bg-primary/20 text-primary px-2 py-0.5 rounded-DEFAULT font-label-caps text-label-caps mb-1 ml-2 border border-primary/30"
+            >
+              SAVE $200
+            </div>
+          </div>
+          <!-- Key Specs Tags -->
+          <div class="flex flex-wrap gap-2 mb-stack-md">
+            <div
+              class="bg-surface-container px-3 py-1.5 rounded-DEFAULT border border-outline-variant flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined text-secondary text-sm"
+                >memory</span
+              >
+              <span class="font-data-mono text-data-mono text-on-surface"
+                >16384 CUDA</span
+              >
+            </div>
+            <div
+              class="bg-surface-container px-3 py-1.5 rounded-DEFAULT border border-outline-variant flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined text-secondary text-sm"
+                >bolt</span
+              >
+              <span class="font-data-mono text-data-mono text-on-surface"
+                >2.52 GHz Boost</span
+              >
+            </div>
+            <div
+              class="bg-surface-container px-3 py-1.5 rounded-DEFAULT border border-outline-variant flex items-center gap-2"
+            >
+              <span class="material-symbols-outlined text-secondary text-sm"
+                >speed</span
+              >
+              <span class="font-data-mono text-data-mono text-on-surface"
+                >450W TDP</span
+              >
+            </div>
+          </div>
+          <!-- Quantity & Actions (Moved to sticky bar, but kept simple form here) -->
+          <div class="space-y-4">
+            <label
+              class="font-label-caps text-label-caps text-on-surface-variant"
+              >EDITION / VARIANT</label
+            >
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <button
+                class="bg-primary/10 border border-primary text-primary py-3 rounded-lg font-headline-md text-sm active-glow text-center"
+              >
+                OC Edition (Black)
+              </button>
+              <button
+                class="bg-surface-container border border-outline-variant text-on-surface-variant py-3 rounded-lg font-headline-md text-sm hover:border-primary/50 transition-colors text-center"
+              >
+                White Edition
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="border-outline-variant/30 my-stack-xl" />
+      <!-- Deep Specs Table (Admin/Tech style) -->
+      <div class="mb-stack-xl">
+        <h2
+          class="font-headline-md text-headline-md text-on-surface mb-stack-md flex items-center gap-2"
+        >
+          <span class="material-symbols-outlined text-primary">analytics</span>
+          Technical Specifications
+        </h2>
+        <div class="luminous-layer-1 rounded-xl overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <tbody class="font-body-sm text-body-sm text-on-surface-variant">
+              <tr
+                class="border-b border-outline-variant/20 hover:bg-surface-container-high transition-colors"
+              >
+                <td
+                  class="py-3 px-6 font-data-mono text-data-mono text-secondary"
+                >
+                  GPU Engine Specs
+                </td>
+                <td class="py-3 px-6">
+                  NVIDIA Ada Lovelace Architecture, 16384 NVIDIA CUDA® Cores
+                </td>
+              </tr>
+              <tr
+                class="border-b border-outline-variant/20 hover:bg-surface-container-high transition-colors"
+              >
+                <td
+                  class="py-3 px-6 font-data-mono text-data-mono text-secondary"
+                >
+                  Memory Specs
+                </td>
+                <td class="py-3 px-6">
+                  24 GB GDDR6X, 384-bit Memory Interface Width
+                </td>
+              </tr>
+              <tr
+                class="border-b border-outline-variant/20 hover:bg-surface-container-high transition-colors bg-surface-container-low/50"
+              >
+                <td
+                  class="py-3 px-6 font-data-mono text-data-mono text-secondary"
+                >
+                  Clock Speeds
+                </td>
+                <td class="py-3 px-6">
+                  Base Clock: 2.23 GHz | Boost Clock: 2.52 GHz
+                </td>
+              </tr>
+              <tr
+                class="border-b border-outline-variant/20 hover:bg-surface-container-high transition-colors"
+              >
+                <td
+                  class="py-3 px-6 font-data-mono text-data-mono text-secondary"
+                >
+                  Thermal and Power
+                </td>
+                <td class="py-3 px-6">
+                  <span
+                    class="bg-error-container/20 text-error px-2 py-0.5 rounded-DEFAULT"
+                    >450 W Graphics Power (W)</span
+                  >
+                  | Required System Power: 850 W
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-high transition-colors">
+                <td
+                  class="py-3 px-6 font-data-mono text-data-mono text-secondary"
+                >
+                  Dimensions
+                </td>
+                <td class="py-3 px-6">
+                  Length: 304 mm | Width: 137 mm | Slots: 3-Slot (61mm)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <!-- Floating Action Bar (Bottom Sticky) -->
+    <div
+      class="fixed bottom-0 left-0 w-full luminous-layer-2 border-t border-outline-variant/20 py-4 z-40 transform translate-y-0 transition-transform duration-300"
+    >
+      <div
+        class="max-w-container-max mx-auto px-gutter flex justify-between items-center"
+      >
+        <div class="hidden md:flex items-center gap-4">
+          <img
+            class="w-12 h-12 rounded bg-surface-container-low object-cover"
+            data-alt="Small thumbnail image of the RTX 4090 GPU, dark background, angled shot."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx7baaZ5MJ3Ei6Q7JNllN9OjNcmrvovq-f-GHBglLCAbhrTF-QJ4MliU2taXCB1_814RJMf8loQNWB9PvPiCn2GpdlXeLdd2ezx1tPYe9AXsjq0z8sOuWpKHYLiCCWjIAKMbxeE8cv9zqiq9NBimcre3M59OtblEFANSHrO5EhLFgBNtAmvXon37KJGuAUjgGSL5WkceNzTp44nXmqQCbxz1DY0_5orzr8Kf-SpNFcNnpH9Z9dGopfVQ"
+          />
+          <div>
+            <h4 class="font-headline-md text-body-md text-on-surface font-bold">
+              BF-Titan RTX 4090 OC
+            </h4>
+            <span class="font-data-mono text-[12px] text-tertiary"
+              >In Stock</span
+            >
+          </div>
+        </div>
+        <div class="flex items-center gap-4 w-full md:w-auto justify-end">
+          <span
+            class="font-display-lg-mobile text-display-lg-mobile text-primary mr-4 hidden sm:block"
+            >$1,999.00</span
+          >
+          <button
+            class="border border-primary text-primary font-headline-md text-sm px-6 py-3 rounded-lg hover:bg-primary/10 transition-colors flex items-center gap-2"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >add_shopping_cart</span
+            >
+            Add to Cart
+          </button>
+          <button
+            onclick="window.location.href = 'pay-buy.html'"
+            class="bg-primary text-on-primary font-headline-md text-sm px-8 py-3 rounded-lg scanline-btn hover:brightness-110 transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(71,214,255,0.4)]"
+          >
+            <span class="material-symbols-outlined text-[18px]">bolt</span>
+            Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
